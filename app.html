@@ -427,12 +427,11 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 @media(prefers-reduced-motion:reduce){.mpose img,.mhero .disc,.mhero .ring,.mhero .ring i{animation:none}}
 
 /* карта городов: из yo-rollout-map-y2k.html (Марина, 23.11), подогнана под фон сайта */
-.yo-rollout-map{position:relative;width:100%;margin-top:1.5rem;aspect-ratio:16/8.4;overflow:hidden;isolation:isolate;color:#F8F8FF;background:rgba(17,18,52,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);border:1px solid var(--line)}
-.yo-rollout-map::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(115,97,226,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(115,97,226,.07) 1px,transparent 1px);background-size:64px 64px}
-.yo-map-stage{position:absolute;left:2%;right:2%;top:4%;bottom:12%;z-index:2;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.yo-rollout-map{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:.5rem;aspect-ratio:2/.92;max-height:92vh;overflow:hidden;isolation:isolate;color:#F8F8FF;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%,#000 58%,transparent 92%);mask-image:radial-gradient(120% 100% at 50% 50%,#000 58%,transparent 92%)}
+.yo-map-stage{position:absolute;left:4%;right:4%;top:2%;bottom:6%;z-index:2;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .yo-map-stage svg{width:100%;height:100%;display:block;overflow:visible}
-.yo-world path{fill:url(#yoDots);stroke:rgba(132,111,255,.19);stroke-width:.65;vector-effect:non-scaling-stroke}
+.yo-world path{fill:url(#yoDots);stroke:rgba(132,111,255,.12);stroke-width:.65;vector-effect:non-scaling-stroke}
 .yo-meridian{fill:none;stroke:rgba(91,69,240,.12);stroke-width:1;vector-effect:non-scaling-stroke}
 .yo-holo-arc{position:absolute;border:1px solid rgba(91,69,240,.22);border-radius:50%;pointer-events:none;z-index:1}
 .yo-holo-arc.a{width:84%;height:135%;left:7%;top:-18%}.yo-holo-arc.b{width:60%;height:98%;left:20%;top:0;border-color:rgba(209,249,49,.06)}
@@ -445,20 +444,21 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 .yo-node.live{--pin:var(--lime)}.yo-node.progress{--pin:#B68EFF}.yo-node.future{--pin:#C7BDFF}
 .yo-callout{position:absolute;left:var(--dx);top:var(--dy);min-width:120px;transform:translate(-50%,-100%);padding:.55rem .7rem .5rem;background:rgba(20,21,64,.94);border:1px solid color-mix(in srgb,var(--pin) 62%,transparent);
   clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.yo-city{color:#fff;font:600 .8rem/1.1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.yo-city{color:#fff;font:500 .78rem/1.1 var(--mono);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
 .yo-country{color:#BDB8D7;font:500 .62rem/1.2 var(--mono);letter-spacing:.04em;margin-top:.2rem;white-space:nowrap;text-transform:uppercase}
 .yo-status{display:inline-block;margin-top:.35rem;padding:.15rem .4rem;background:var(--pin);color:#11122F;font:600 .56rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .yo-node.live .yo-callout{min-width:140px}
 .yo-node.live .yo-pin{width:18px;height:18px;box-shadow:0 0 22px rgba(209,249,49,.92),0 0 0 9px rgba(209,249,49,.12)}
-.yo-legend{position:absolute;left:2.5%;bottom:3.5%;z-index:16;display:flex;gap:.5rem;flex-wrap:wrap}
-.yo-legend span{display:flex;align-items:center;gap:.45rem;padding:.4rem .6rem;border:1px solid rgba(255,255,255,.1);background:rgba(12,13,43,.78);border-radius:999px;color:#C9C5DF;font:500 .6rem/1 var(--mono);letter-spacing:.06em}
+.yo-legend{position:absolute;left:max(2rem,calc((100vw - 82rem)/2));bottom:8%;z-index:16;display:flex;gap:.5rem;flex-wrap:wrap}
+.yo-legend span{display:flex;align-items:center;gap:.45rem;padding:.4rem .6rem;border:1px solid var(--line);background:rgba(20,21,64,.85);color:#C9C5DF;font:500 .6rem/1 var(--mono);letter-spacing:.06em}
 .yo-legend i{width:7px;height:7px;border-radius:50%}.yo-legend .live{background:var(--lime)}.yo-legend .progress{background:#B68EFF}.yo-legend .future{background:#C7BDFF}
 .yo-citylist{display:none}
 #cities .one{max-width:44rem}
+#cities{overflow:hidden}
 @media(min-width:1000px){#cities .wrap{padding-right:max(2rem,calc((100vw - 82rem)/2))!important}}
 @media(max-width:760px){
-  .yo-rollout-map{aspect-ratio:16/10}
-  .yo-map-stage{left:-6%;right:-6%;top:2%;bottom:16%}
+  .yo-rollout-map{aspect-ratio:16/11;-webkit-mask-image:radial-gradient(110% 100% at 50% 50%,#000 62%,transparent 95%);mask-image:radial-gradient(110% 100% at 50% 50%,#000 62%,transparent 95%)}
+  .yo-map-stage{left:-8%;right:-8%;top:4%;bottom:4%}
   .yo-node:not(.live) .yo-callout{display:none}
   .yo-node.live .yo-callout{transform:translate(-50%,-100%) scale(.8);transform-origin:50% 100%}
   .yo-orbit{width:26px;height:26px}.yo-pin{width:10px;height:10px}
@@ -729,13 +729,13 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 </div></section>
 
 <!-- 7. города -->
-<section class="slide" id="cities" data-pose="none"><div class="wrap">
+<section class="slide cities-map" id="cities" data-pose="none"><div class="wrap">
   <div class="one">
 
     <h2>Da Nang first. <span class="hl"><span>Then your city?</span></span></h2>
-    <p class="dim">Paris and Belgrade are in progress. Lisbon, Seoul, São Paulo and Buenos Aires come next. Cities with the most people on the list open first, so bring friends.</p>
+    <p class="dim">Paris and Belgrade are in progress. Lisbon, Seoul, Miami, São Paulo and Buenos Aires come next. Cities with the most people on the list open first, so bring friends.</p>
   </div>
-  <div class="yo-rollout-map" id="yoRollout" role="img" aria-label="Map: Da Nang is live in alpha. Paris and Belgrade are in progress. Lisbon, Seoul, São Paulo and Buenos Aires are next.">
+  <div class="yo-rollout-map" id="yoRollout" role="img" aria-label="Map: Da Nang is live in alpha. Paris and Belgrade are in progress. Lisbon, Seoul, Miami, São Paulo and Buenos Aires are next.">
     <div class="yo-holo-arc a"></div><div class="yo-holo-arc b"></div>
     <div class="yo-map-stage" id="mapStage">
     <svg viewBox="0 0 1200 600" aria-hidden="true">
@@ -934,12 +934,13 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
       <div class="yo-node progress" style="--x:55.680%;--y:25.119%;--dx:52px;--dy:-14px;--delay:.65s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">Belgrade</div><div class="yo-country">Serbia</div><div class="yo-status">In progress</div></div></div>
       <div class="yo-node future" style="--x:47.461%;--y:28.488%;--dx:-40px;--dy:92px;--delay:.8s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">Lisbon</div><div class="yo-country">Portugal</div><div class="yo-status">Next</div></div></div>
       <div class="yo-node future" style="--x:85.272%;--y:29.130%;--dx:4px;--dy:-12px;--delay:.95s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">Seoul</div><div class="yo-country">South Korea</div><div class="yo-status">Next</div></div></div>
+      <div class="yo-node future" style="--x:27.725%;--y:35.688%;--dx:-44px;--dy:-12px;--delay:1.05s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">Miami</div><div class="yo-country">USA</div><div class="yo-status">Next</div></div></div>
       <div class="yo-node future" style="--x:37.046%;--y:63.084%;--dx:70px;--dy:-10px;--delay:1.1s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">São Paulo</div><div class="yo-country">Brazil</div><div class="yo-status">Next</div></div></div>
       <div class="yo-node future" style="--x:33.783%;--y:69.224%;--dx:-30px;--dy:92px;--delay:1.25s"><div class="yo-orbit"></div><div class="yo-pin"></div><div class="yo-callout"><div class="yo-city">Buenos Aires</div><div class="yo-country">Argentina</div><div class="yo-status">Next</div></div></div>
     </div>
     <div class="yo-legend" aria-hidden="true"><span><i class="live"></i>LIVE</span><span><i class="progress"></i>IN PROGRESS</span><span><i class="future"></i>NEXT</span></div>
   </div>
-  <div class="yo-citylist" aria-hidden="true"><div class="live"><b>Da Nang</b><small>Live · alpha</small></div><div class="progress"><b>Paris</b><small>In progress</small></div><div class="progress"><b>Belgrade</b><small>In progress</small></div><div class="future"><b>Lisbon</b><small>Next</small></div><div class="future"><b>Seoul</b><small>Next</small></div><div class="future"><b>São Paulo</b><small>Next</small></div><div class="future"><b>Buenos Aires</b><small>Next</small></div></div>
+  <div class="yo-citylist" aria-hidden="true"><div class="live"><b>Da Nang</b><small>Live · alpha</small></div><div class="progress"><b>Paris</b><small>In progress</small></div><div class="progress"><b>Belgrade</b><small>In progress</small></div><div class="future"><b>Lisbon</b><small>Next</small></div><div class="future"><b>Seoul</b><small>Next</small></div><div class="future"><b>Miami</b><small>Next</small></div><div class="future"><b>São Paulo</b><small>Next</small></div><div class="future"><b>Buenos Aires</b><small>Next</small></div></div>
 </div></section>
 
 <!-- 7b. билдеры -->
