@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YO:Altgirl app · Get on the list</title>
+<meta name="description" content="Altgirl is one chat for life in a new city. The phone app is coming: join the list and get it first. Live in alpha in Da Nang; Paris, Belgrade and Cyprus are next.">
+<meta property="og:title" content="YO:Altgirl app · Less apps, more life.">
+<meta property="og:description" content="One chat for life in a new city. Join the list for the phone app.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141540">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* вариант лендинга под вейтлист мобильного приложения (23.11); бренд — как на index.html: navy, лайм, Geist */
+:root{
+  --bg:#141540; --bg2:#1a1b4d; --panel:#1d1e55; --ink:#f6f7fb; --dim:rgba(246,247,251,.8); --faint:rgba(246,247,251,.55);
+  --line:rgba(233,229,255,.14); --lime:#d1f931; --violet:#6b57f6; --violet-soft:#b9adff;
+  --sans:"Geist",system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --pad:24px; --ease:cubic-bezier(.22,1,.36,1);
+}
+@media(max-width:640px){:root{--pad:16px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:var(--bg);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.bggrid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:linear-gradient(90deg,rgba(107,87,246,.14) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(rgba(107,87,246,.14) 1px,transparent 1px) 0 0/64px 64px}
+
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(44px,7.4vw,84px);line-height:1;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+p{text-wrap:pretty}
+.hl{background:var(--lime);color:var(--bg);padding:0 .16em;display:inline-block;transform:skew(-6deg)}
+.hl>span{display:inline-block;transform:skew(6deg)}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--dim);max-width:34em}
+.dim{color:var(--dim)} .faint{color:var(--faint)}
+.small{font-size:14px;line-height:1.5}
+.sec{padding:96px 0}
+@media(max-width:640px){.sec{padding:64px 0}}
+.sec-head{display:grid;gap:16px;max-width:680px;margin-bottom:40px}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:0;cursor:pointer;
+  background:var(--lime);color:var(--bg);font:600 16px/1 var(--sans);text-decoration:none;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .3s var(--ease),filter .3s var(--ease)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)} .btn:active{transform:translateY(1px) scale(.98)}
+.tlink{color:var(--dim);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(246,247,251,.35);font-weight:500}
+.tlink:hover{color:var(--lime)}
+.linkbtn{background:none;border:0;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0}
+
+/* шапка */
+header{position:sticky;top:0;z-index:50;background:rgba(20,21,64,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand img{height:36px;width:auto}
+header nav{display:flex;gap:24px;margin-left:auto}
+header nav a{color:var(--dim);text-decoration:none;font-size:15px} header nav a:hover{color:var(--lime)}
+header .btn{min-height:40px;padding:10px 14px;font-size:14px}
+@media(max-width:860px){header nav{display:none} header .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:64px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.hero-txt{display:grid;gap:24px;justify-items:start}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--lime)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(209,249,49,.6);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(209,249,49,.55)}70%,100%{box-shadow:0 0 0 10px rgba(209,249,49,0)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.hero-art{position:relative;justify-self:center;width:min(100%,400px)}
+.hero-art img{width:100%;filter:drop-shadow(0 24px 40px rgba(8,8,40,.5))}
+.bubble{position:absolute;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:10px 12px;border-radius:14px;max-width:210px;box-shadow:0 10px 30px rgba(8,8,40,.35)}
+.bubble.me{left:-8px;top:14%;border-bottom-left-radius:4px}
+.bubble.her{right:-4px;top:46%;background:var(--violet);color:var(--ink);border-bottom-right-radius:4px}
+.bubble.fin{left:4%;bottom:12%;background:var(--lime);color:var(--bg);font-weight:600}
+@media(max-width:860px){
+  .hero{padding-top:40px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{width:min(100%,280px);margin-top:8px}
+}
+
+/* как работает */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);padding:24px;display:grid;gap:12px;align-content:start}
+.step .n{font:500 14px/1 var(--mono);color:var(--lime)}
+.step p{color:var(--dim)}
+.step .ex{font-size:15px;background:rgba(246,247,251,.06);padding:10px 12px;border-radius:12px;color:var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* Дананг */
+.dn{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:860px){.dn{grid-template-columns:1fr;gap:32px}}
+.phone{width:100%;max-width:340px;justify-self:center;background:#0f1036;border:1px solid var(--line);border-radius:36px;padding:12px;box-shadow:0 30px 60px rgba(8,8,40,.45)}
+.scr{background:#f4f3fb;color:#17183f;border-radius:26px;padding:16px 12px 12px;display:grid;gap:8px;min-height:520px;align-content:start}
+.ptop{display:flex;align-items:center;gap:8px;padding:0 4px 8px;border-bottom:1px solid rgba(23,24,63,.08);margin-bottom:4px}
+.ptop img{width:32px;height:32px;border-radius:10px;object-fit:cover;object-position:top}
+.ptop b{font-size:15px} .ptop span{font-size:12px;color:rgba(23,24,63,.55);margin-left:auto}
+.m{font-size:14px;line-height:1.4;padding:9px 12px;border-radius:16px;max-width:85%;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.go .m{opacity:1;transform:none}
+.m.me{justify-self:end;background:var(--violet);color:#fff;border-bottom-right-radius:4px}
+.m.her{justify-self:start;background:#fff;border:1px solid rgba(23,24,63,.08);border-bottom-left-radius:4px}
+.m.card{justify-self:stretch;max-width:none;background:#fff;border:1px solid rgba(23,24,63,.1);display:flex;gap:10px;align-items:center}
+.m.card b{display:block;font-size:14px} .m.card span{font-size:12px;color:rgba(23,24,63,.6)}
+.m.card em{margin-left:auto;font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--lime);color:#17183f;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.m.card .ic{width:32px;height:32px;border-radius:10px;background:#eeecfb;display:grid;place-items:center;flex:none}
+.m.card .ic svg{width:18px;height:18px}
+.m.tap{justify-self:center;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:rgba(23,24,63,.55);background:none;padding:4px}
+
+.timeline{display:grid;gap:0;list-style:none;margin-bottom:32px}
+.timeline li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.timeline time{font:500 15px/1.5 var(--mono);color:var(--lime)}
+.timeline p{color:var(--dim)} .timeline b{color:var(--ink);font-weight:600}
+.state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.state{grid-template-columns:1fr}}
+.state div{border:1px solid var(--line);padding:16px 20px}
+.state h3{font-size:15px;font:500 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.state .live h3{color:var(--lime)} .state .live h3:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.state .build h3{color:var(--violet-soft)} .state .build h3:before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--violet-soft)}
+.state ul{list-style:none;display:grid;gap:6px;color:var(--dim);font-size:16px}
+
+/* зачем приложение */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.why div{display:grid;gap:10px;align-content:start;padding-top:20px;border-top:2px solid var(--lime)}
+.why p{color:var(--dim)}
+@media(max-width:860px){.why{grid-template-columns:1fr;gap:24px}}
+
+/* форма */
+.joinsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:center}
+@media(max-width:860px){.joinsec .wrap{grid-template-columns:1fr;gap:24px}.join-art{display:none}}
+.join-art{max-width:260px;justify-self:center}
+.form{background:var(--panel);border:1px solid var(--line);padding:32px;display:grid;gap:20px}
+@media(max-width:640px){.form{padding:20px}}
+.field{display:grid;gap:8px}
+.label{font-weight:600;font-size:16px}
+.hint{font-size:14px;color:var(--faint)}
+input[type=email],input[type=text]{width:100%;min-height:52px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);font-size:17px;border-radius:0}
+input::placeholder{color:var(--faint)}
+input.err{border-color:#ff7a8a}
+.errmsg{color:#ff9aa6;font-size:14px;display:none} .err+.errmsg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 14px;background:transparent;border:1px solid var(--line);cursor:pointer;font-size:15px;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.chip:hover{border-color:rgba(209,249,49,.6)}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--bg);font-weight:600}
+.hp{position:absolute;left:-9999px}
+.form .btn{width:100%;min-height:56px;font-size:17px}
+.ok{display:none;background:var(--panel);border:1px solid var(--lime);padding:32px;gap:12px}
+.ok.show{display:grid}
+
+/* карта */
+.map{position:relative;margin:0 auto;max-width:1000px}
+.map svg{width:100%;height:auto;display:block}
+.map .land{stroke:rgba(233,229,255,.24);stroke-width:5.5;stroke-linecap:round;fill:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:0;height:0}
+.pin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--violet-soft);box-shadow:0 0 0 4px rgba(185,173,255,.18)}
+.pin.live i{background:var(--lime);box-shadow:0 0 0 0 rgba(209,249,49,.6);animation:ping 2.4s var(--ease) infinite}
+.pin span{position:absolute;white-space:nowrap;font:600 14px/1.2 var(--sans);background:rgba(20,21,64,.88);padding:4px 8px;border:1px solid var(--line)}
+.pin small{display:block;font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--violet-soft)}
+.pin.live small{color:var(--lime)}
+.pin.up span{bottom:12px;left:50%;transform:translateX(-50%)}
+.pin.dn span{top:12px;left:50%;transform:translateX(-50%)}
+.pin.lt span{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:640px){.pin span{font-size:12px;padding:3px 6px}.pin small{font-size:10px}.pin i{left:-5px;top:-5px;width:10px;height:10px}}
+.citylist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.citylist div{border:1px solid var(--line);padding:16px}
+.citylist b{display:block;font-size:18px;margin-bottom:4px}
+.citylist .live{border-color:rgba(209,249,49,.5)}
+.citylist .live small{color:var(--lime)}
+.citylist small{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--violet-soft)}
+.citylist p{font-size:15px;color:var(--dim);margin-top:8px}
+@media(max-width:860px){.citylist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){.citylist{grid-template-columns:1fr}}
+.mapnote{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:32px}
+
+/* FAQ: две колонки вместо аккордеона */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.faq div{display:grid;gap:8px;align-content:start}
+.faq p{color:var(--dim)}
+@media(max-width:760px){.faq{grid-template-columns:1fr;gap:24px}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 calc(96px + env(safe-area-inset-bottom))}
+footer .wrap{display:grid;gap:12px}
+footer a{color:var(--dim)}
+
+/* липкая кнопка на телефоне */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px max(var(--pad),env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:rgba(20,21,64,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}
+.sticky .btn{width:100%}
+.sticky.on{transform:none}
+@media(min-width:861px){.sticky{display:none}}
+
+/* появление секций */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.m{opacity:1;transform:none;transition:none}.status i,.pin.live i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bggrid" aria-hidden="true"></div>
+
+<header><div class="wrap">
+  <a class="brand" href="index.html" aria-label="YO:Altgirl home"><img src="assets/logo-altgirl.png" alt="YO:Altgirl" width="116" height="100"></a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#danang">Da Nang</a><a href="#cities">Cities</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#join">Get the app first</a>
+</div></header>
+
+<main id="main">
+
+<!-- 1. что это и что делать -->
+<section class="hero"><div class="wrap">
+  <div class="hero-txt rv">
+    <span class="status"><i></i>Live in alpha in Da Nang</span>
+    <h1>Less apps, <span class="hl"><span>more life.</span></span></h1>
+    <p class="lead"><b style="color:var(--ink)">Altgirl is one chat for life in a new city.</b> Tell her what you need, the way you’d text a friend. She gets it done.</p>
+    <p class="dim">The app for iPhone and Android is on its way. Join the list and you’re first to get it.</p>
+    <div class="cta-row"><a class="btn" href="#join">Get the app first</a><a class="tlink" href="#danang">See a day in Da Nang</a></div>
+  </div>
+  <div class="hero-art rv" aria-hidden="true">
+    <img src="assets/poses-sm/phone.webp" alt="" width="464" height="760">
+    <p class="bubble me">training tomorrow after 6, and a ride there</p>
+    <p class="bubble her">booked 18:30. your Grab comes at 18:00</p>
+    <p class="bubble fin">✓ done</p>
+  </div>
+</div></section>
+
+<!-- 2. как это работает -->
+<section class="sec" id="how"><div class="wrap">
+  <div class="sec-head rv">
+    <h2>How it works</h2>
+    <p class="lead">One chat instead of six apps. You stay in control of anything that matters.</p>
+  </div>
+  <div class="steps">
+    <div class="step rv"><span class="n">01</span><h3>You say what you need</h3><p>Type it or say it. No menus, no forms.</p><p class="ex">“a padel game tomorrow evening”</p></div>
+    <div class="step rv"><span class="n">02</span><h3>She finds the way</h3><p>She asks only what she has to, then brings back options you can tap.</p><p class="ex">“three games after 18:00, pick one”</p></div>
+    <div class="step rv"><span class="n">03</span><h3>You tap. It’s done.</h3><p>Anything that costs money waits for your tap. She only says “done” when it really is.</p><p class="ex">“booked, court 2 at 18:30 ✓”</p></div>
+  </div>
+</div></section>
+
+<!-- 3. юзкейс Дананга -->
+<section class="sec" id="danang" style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head rv">
+    <h2>A Tuesday <span class="hl"><span>in Da Nang</span></span></h2>
+    <p class="lead">Da Nang is where Altgirl lives first. Here’s what one message looks like today.</p>
+  </div>
+  <div class="dn">
+    <div class="phone rv" aria-label="Altgirl chat: a training tomorrow at 18:30 and a Grab ride at 18:00, both confirmed">
+      <div class="scr">
+        <div class="ptop"><img src="assets/app-avatar.webp" alt=""><b>Altgirl</b><span>Da Nang</span></div>
+        <p class="m me">I want a training tomorrow after 6, and a ride there</p>
+        <p class="m her">padel or a gym class?</p>
+        <p class="m me">padel</p>
+        <p class="m her">club near the beach has 18:30. want it?</p>
+        <p class="m tap">you tapped yes</p>
+        <div class="m card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5b45f0" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"/></svg></span><div><b>Training booked</b><span>Tomorrow, 18:30–19:30</span></div><em>✓</em></div>
+        <div class="m card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5b45f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-4.5L7 7h10l2 4.5V16"/><path d="M4 12h16"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg></span><div><b>Grab ride set</b><span>Pickup at 18:00</span></div><em>✓</em></div>
+      </div>
+    </div>
+    <div>
+      <ol class="timeline rv">
+        <li><time>17:02</time><p><b>You send one message.</b> No apps to open, no club website in Vietnamese.</p></li>
+        <li><time>17:03</time><p><b>She asks one question</b> and finds a slot that fits.</p></li>
+        <li><time>17:04</time><p><b>You tap yes.</b> The training and the ride are both set.</p></li>
+        <li><time>18:00</time><p><b>Your ride is at the door.</b> You didn’t open Grab once.</p></li>
+      </ol>
+      <div class="state rv">
+        <div class="live"><h3>Live in the alpha</h3><ul><li>Grab rides</li><li>Booking a training at your club</li></ul></div>
+        <div class="build"><h3>In build</h3><ul><li>Finding a fourth for padel</li><li>Visa runs</li><li>Food to your door</li></ul></div>
+      </div>
+      <p class="small faint" style="margin-top:16px">New things ship every week. Anything not live is marked “in build”.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4. зачем мобильное приложение -->
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv">
+    <h2>Why a phone app</h2>
+    <p class="lead">Life in a new city happens on the go. So does Altgirl.</p>
+  </div>
+  <div class="why">
+    <div class="rv"><h3>One tap from your home screen</h3><p>Open her like you open your messages. Type or just talk.</p></div>
+    <div class="rv"><h3>She tells you when it matters</h3><p>Your ride is here, your class moved, your plan for tomorrow is set. Nothing else.</p></div>
+    <div class="rv"><h3>Your life stays yours</h3><p>What she learns about you is kept on your phone where possible. We don’t sell it.</p></div>
+  </div>
+</div></section>
+
+<!-- 5. вейтлист -->
+<section class="sec joinsec" id="join" style="background:var(--bg2)"><div class="wrap">
+  <div class="rv" style="display:grid;gap:16px">
+    <h2>Get the app <span class="hl"><span>first</span></span></h2>
+    <p class="lead">Three quick answers. We’ll email you when the app is ready for your phone and your city.</p>
+    <img class="join-art" src="assets/poses-sm/wave-phone.webp" alt="" width="322" height="760" loading="lazy">
+  </div>
+  <div class="rv">
+    <form class="form" novalidate>
+      <div class="field">
+        <label class="label" for="email">Your email</label>
+        <input type="email" id="email" name="contact" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+        <span class="errmsg">Check the email, it looks off.</span>
+      </div>
+      <div class="field">
+        <span class="label" id="osq">Your phone</span>
+        <div class="chips" role="group" aria-labelledby="osq" data-group="os">
+          <button type="button" class="chip" data-v="ios" aria-pressed="false">iPhone</button>
+          <button type="button" class="chip" data-v="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="cityq">Where are you now?</span>
+        <span class="hint">Cities with the most people on the list open first.</span>
+        <div class="chips" role="group" aria-labelledby="cityq" data-group="city">
+          <button type="button" class="chip" data-v="danang" aria-pressed="false">Da Nang</button>
+          <button type="button" class="chip" data-v="paris" aria-pressed="false">Paris</button>
+          <button type="button" class="chip" data-v="belgrade" aria-pressed="false">Belgrade</button>
+          <button type="button" class="chip" data-v="cyprus" aria-pressed="false">Cyprus</button>
+          <button type="button" class="chip" data-v="other" aria-pressed="false">Somewhere else</button>
+        </div>
+        <input type="text" id="othercity" name="othercity" placeholder="Which city?" aria-label="Your city" hidden>
+      </div>
+      <div class="field" id="codewrap" hidden>
+        <label class="label" for="code">Invite code</label>
+        <input type="text" id="code" name="code" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Join the list</button>
+      <p class="small faint">Free. No spam: we write when there’s something to get. <button type="button" class="linkbtn" id="havecode">I have an invite code</button></p>
+    </form>
+    <div class="ok" role="status" aria-live="polite">
+      <h3>You’re on the list.</h3>
+      <p class="dim" id="okmsg">We’ll email you when the app is ready.</p>
+      <p class="small faint">Want in sooner? Ask a friend who already uses Altgirl for their code.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6. карта городов -->
+<section class="sec" id="cities"><div class="wrap">
+  <div class="sec-head rv">
+    <h2>Where she goes <span class="hl"><span>next</span></span></h2>
+    <p class="lead">Altgirl grows city by city, with people who live there and tell us what’s missing.</p>
+  </div>
+  <div class="map rv" role="img" aria-label="Map: Da Nang is live in alpha. Paris, Belgrade and Cyprus are next.">
+    <svg viewBox="0 0 1000 420" aria-hidden="true"><path class="land" d="M139.1 0.0h0M150.7 0.0h0M162.3 0.0h0M173.9 0.0h0M185.5 0.0h0M197.1 0.0h0M208.7 0.0h0M220.3 0.0h0M266.7 0.0h0M278.3 0.0h0M289.9 0.0h0M301.4 0.0h0M313.0 0.0h0M324.6 0.0h0M336.2 0.0h0M347.8 0.0h0M359.4 0.0h0M371.0 0.0h0M382.6 0.0h0M394.2 0.0h0M405.8 0.0h0M417.4 0.0h0M429.0 0.0h0M440.6 0.0h0M452.2 0.0h0M463.8 0.0h0M475.4 0.0h0M487.0 0.0h0M498.6 0.0h0M510.1 0.0h0M521.7 0.0h0M533.3 0.0h0M544.9 0.0h0M556.5 0.0h0M568.1 0.0h0M579.7 0.0h0M591.3 0.0h0M602.9 0.0h0M614.5 0.0h0M626.1 0.0h0M637.7 0.0h0M649.3 0.0h0M660.9 0.0h0M672.5 0.0h0M684.1 0.0h0M695.7 0.0h0M707.2 0.0h0M718.8 0.0h0M730.4 0.0h0M742.0 0.0h0M753.6 0.0h0M765.2 0.0h0M776.8 0.0h0M788.4 0.0h0M800.0 0.0h0M811.6 0.0h0M823.2 0.0h0M834.8 0.0h0M846.4 0.0h0M858.0 0.0h0M869.6 0.0h0M881.2 0.0h0M892.8 0.0h0M904.3 0.0h0M915.9 0.0h0M927.5 0.0h0M939.1 0.0h0M950.7 0.0h0M962.3 0.0h0M973.9 0.0h0M985.5 0.0h0M997.1 0.0h0M150.7 11.6h0M162.3 11.6h0M173.9 11.6h0M185.5 11.6h0M197.1 11.6h0M208.7 11.6h0M220.3 11.6h0M231.9 11.6h0M266.7 11.6h0M278.3 11.6h0M289.9 11.6h0M313.0 11.6h0M324.6 11.6h0M336.2 11.6h0M347.8 11.6h0M359.4 11.6h0M371.0 11.6h0M382.6 11.6h0M394.2 11.6h0M405.8 11.6h0M417.4 11.6h0M429.0 11.6h0M440.6 11.6h0M452.2 11.6h0M463.8 11.6h0M475.4 11.6h0M487.0 11.6h0M498.6 11.6h0M510.1 11.6h0M521.7 11.6h0M533.3 11.6h0M544.9 11.6h0M556.5 11.6h0M568.1 11.6h0M579.7 11.6h0M591.3 11.6h0M602.9 11.6h0M614.5 11.6h0M626.1 11.6h0M637.7 11.6h0M649.3 11.6h0M660.9 11.6h0M672.5 11.6h0M684.1 11.6h0M695.7 11.6h0M707.2 11.6h0M718.8 11.6h0M730.4 11.6h0M742.0 11.6h0M753.6 11.6h0M765.2 11.6h0M776.8 11.6h0M788.4 11.6h0M800.0 11.6h0M811.6 11.6h0M823.2 11.6h0M834.8 11.6h0M846.4 11.6h0M858.0 11.6h0M869.6 11.6h0M881.2 11.6h0M892.8 11.6h0M904.3 11.6h0M915.9 11.6h0M927.5 11.6h0M939.1 11.6h0M950.7 11.6h0M962.3 11.6h0M973.9 11.6h0M985.5 11.6h0M997.1 11.6h0M150.7 23.2h0M162.3 23.2h0M185.5 23.2h0M197.1 23.2h0M208.7 23.2h0M220.3 23.2h0M278.3 23.2h0M289.9 23.2h0M301.4 23.2h0M313.0 23.2h0M324.6 23.2h0M336.2 23.2h0M347.8 23.2h0M359.4 23.2h0M371.0 23.2h0M382.6 23.2h0M394.2 23.2h0M405.8 23.2h0M417.4 23.2h0M429.0 23.2h0M440.6 23.2h0M452.2 23.2h0M463.8 23.2h0M475.4 23.2h0M487.0 23.2h0M498.6 23.2h0M510.1 23.2h0M521.7 23.2h0M533.3 23.2h0M544.9 23.2h0M556.5 23.2h0M568.1 23.2h0M579.7 23.2h0M591.3 23.2h0M602.9 23.2h0M614.5 23.2h0M626.1 23.2h0M637.7 23.2h0M649.3 23.2h0M660.9 23.2h0M672.5 23.2h0M684.1 23.2h0M695.7 23.2h0M707.2 23.2h0M718.8 23.2h0M730.4 23.2h0M742.0 23.2h0M753.6 23.2h0M765.2 23.2h0M776.8 23.2h0M788.4 23.2h0M800.0 23.2h0M811.6 23.2h0M823.2 23.2h0M834.8 23.2h0M846.4 23.2h0M858.0 23.2h0M869.6 23.2h0M881.2 23.2h0M892.8 23.2h0M904.3 23.2h0M915.9 23.2h0M927.5 23.2h0M939.1 23.2h0M950.7 23.2h0M962.3 23.2h0M973.9 23.2h0M985.5 23.2h0M997.1 23.2h0M58.0 34.8h0M69.6 34.8h0M81.2 34.8h0M173.9 34.8h0M197.1 34.8h0M208.7 34.8h0M220.3 34.8h0M266.7 34.8h0M278.3 34.8h0M289.9 34.8h0M301.4 34.8h0M313.0 34.8h0M324.6 34.8h0M336.2 34.8h0M347.8 34.8h0M359.4 34.8h0M371.0 34.8h0M382.6 34.8h0M394.2 34.8h0M405.8 34.8h0M417.4 34.8h0M429.0 34.8h0M440.6 34.8h0M452.2 34.8h0M463.8 34.8h0M475.4 34.8h0M487.0 34.8h0M498.6 34.8h0M510.1 34.8h0M521.7 34.8h0M533.3 34.8h0M544.9 34.8h0M556.5 34.8h0M568.1 34.8h0M579.7 34.8h0M591.3 34.8h0M602.9 34.8h0M614.5 34.8h0M626.1 34.8h0M637.7 34.8h0M649.3 34.8h0M660.9 34.8h0M672.5 34.8h0M684.1 34.8h0M695.7 34.8h0M707.2 34.8h0M718.8 34.8h0M730.4 34.8h0M742.0 34.8h0M753.6 34.8h0M765.2 34.8h0M776.8 34.8h0M788.4 34.8h0M800.0 34.8h0M811.6 34.8h0M823.2 34.8h0M834.8 34.8h0M846.4 34.8h0M858.0 34.8h0M869.6 34.8h0M881.2 34.8h0M892.8 34.8h0M904.3 34.8h0M915.9 34.8h0M927.5 34.8h0M939.1 34.8h0M950.7 34.8h0M962.3 34.8h0M973.9 34.8h0M985.5 34.8h0M997.1 34.8h0M69.6 46.3h0M81.2 46.3h0M162.3 46.3h0M185.5 46.3h0M197.1 46.3h0M255.1 46.3h0M266.7 46.3h0M278.3 46.3h0M289.9 46.3h0M301.4 46.3h0M313.0 46.3h0M324.6 46.3h0M336.2 46.3h0M347.8 46.3h0M359.4 46.3h0M371.0 46.3h0M382.6 46.3h0M394.2 46.3h0M405.8 46.3h0M417.4 46.3h0M429.0 46.3h0M440.6 46.3h0M452.2 46.3h0M463.8 46.3h0M475.4 46.3h0M487.0 46.3h0M498.6 46.3h0M510.1 46.3h0M521.7 46.3h0M533.3 46.3h0M544.9 46.3h0M556.5 46.3h0M568.1 46.3h0M579.7 46.3h0M591.3 46.3h0M602.9 46.3h0M614.5 46.3h0M626.1 46.3h0M637.7 46.3h0M649.3 46.3h0M660.9 46.3h0M672.5 46.3h0M684.1 46.3h0M695.7 46.3h0M707.2 46.3h0M718.8 46.3h0M730.4 46.3h0M742.0 46.3h0M753.6 46.3h0M765.2 46.3h0M776.8 46.3h0M788.4 46.3h0M800.0 46.3h0M811.6 46.3h0M823.2 46.3h0M834.8 46.3h0M846.4 46.3h0M858.0 46.3h0M869.6 46.3h0M881.2 46.3h0M892.8 46.3h0M904.3 46.3h0M915.9 46.3h0M927.5 46.3h0M939.1 46.3h0M950.7 46.3h0M962.3 46.3h0M973.9 46.3h0M985.5 46.3h0M997.1 46.3h0M34.8 57.9h0M46.4 57.9h0M81.2 57.9h0M92.8 57.9h0M173.9 57.9h0M185.5 57.9h0M197.1 57.9h0M208.7 57.9h0M220.3 57.9h0M231.9 57.9h0M243.5 57.9h0M255.1 57.9h0M266.7 57.9h0M278.3 57.9h0M289.9 57.9h0M301.4 57.9h0M313.0 57.9h0M324.6 57.9h0M336.2 57.9h0M347.8 57.9h0M359.4 57.9h0M371.0 57.9h0M382.6 57.9h0M394.2 57.9h0M405.8 57.9h0M417.4 57.9h0M429.0 57.9h0M440.6 57.9h0M452.2 57.9h0M463.8 57.9h0M475.4 57.9h0M487.0 57.9h0M498.6 57.9h0M510.1 57.9h0M521.7 57.9h0M533.3 57.9h0M544.9 57.9h0M556.5 57.9h0M568.1 57.9h0M579.7 57.9h0M591.3 57.9h0M602.9 57.9h0M614.5 57.9h0M626.1 57.9h0M637.7 57.9h0M649.3 57.9h0M660.9 57.9h0M672.5 57.9h0M684.1 57.9h0M695.7 57.9h0M707.2 57.9h0M718.8 57.9h0M730.4 57.9h0M742.0 57.9h0M753.6 57.9h0M765.2 57.9h0M776.8 57.9h0M788.4 57.9h0M800.0 57.9h0M811.6 57.9h0M823.2 57.9h0M834.8 57.9h0M846.4 57.9h0M858.0 57.9h0M869.6 57.9h0M881.2 57.9h0M892.8 57.9h0M904.3 57.9h0M915.9 57.9h0M927.5 57.9h0M939.1 57.9h0M950.7 57.9h0M962.3 57.9h0M973.9 57.9h0M985.5 57.9h0M997.1 57.9h0M34.8 69.5h0M46.4 69.5h0M81.2 69.5h0M92.8 69.5h0M104.3 69.5h0M139.1 69.5h0M150.7 69.5h0M162.3 69.5h0M173.9 69.5h0M185.5 69.5h0M197.1 69.5h0M208.7 69.5h0M220.3 69.5h0M231.9 69.5h0M243.5 69.5h0M255.1 69.5h0M266.7 69.5h0M278.3 69.5h0M289.9 69.5h0M301.4 69.5h0M313.0 69.5h0M324.6 69.5h0M336.2 69.5h0M347.8 69.5h0M359.4 69.5h0M371.0 69.5h0M382.6 69.5h0M394.2 69.5h0M405.8 69.5h0M417.4 69.5h0M429.0 69.5h0M440.6 69.5h0M452.2 69.5h0M463.8 69.5h0M475.4 69.5h0M487.0 69.5h0M498.6 69.5h0M510.1 69.5h0M521.7 69.5h0M533.3 69.5h0M544.9 69.5h0M556.5 69.5h0M568.1 69.5h0M579.7 69.5h0M591.3 69.5h0M602.9 69.5h0M614.5 69.5h0M626.1 69.5h0M637.7 69.5h0M649.3 69.5h0M660.9 69.5h0M672.5 69.5h0M684.1 69.5h0M695.7 69.5h0M707.2 69.5h0M718.8 69.5h0M730.4 69.5h0M742.0 69.5h0M753.6 69.5h0M765.2 69.5h0M776.8 69.5h0M788.4 69.5h0M800.0 69.5h0M811.6 69.5h0M823.2 69.5h0M834.8 69.5h0M846.4 69.5h0M858.0 69.5h0M869.6 69.5h0M881.2 69.5h0M892.8 69.5h0M904.3 69.5h0M915.9 69.5h0M927.5 69.5h0M939.1 69.5h0M950.7 69.5h0M962.3 69.5h0M973.9 69.5h0M985.5 69.5h0M997.1 69.5h0M69.6 81.1h0M81.2 81.1h0M92.8 81.1h0M104.3 81.1h0M115.9 81.1h0M127.5 81.1h0M139.1 81.1h0M150.7 81.1h0M162.3 81.1h0M173.9 81.1h0M185.5 81.1h0M197.1 81.1h0M208.7 81.1h0M220.3 81.1h0M231.9 81.1h0M243.5 81.1h0M255.1 81.1h0M266.7 81.1h0M278.3 81.1h0M289.9 81.1h0M301.4 81.1h0M313.0 81.1h0M324.6 81.1h0M336.2 81.1h0M347.8 81.1h0M359.4 81.1h0M371.0 81.1h0M382.6 81.1h0M394.2 81.1h0M405.8 81.1h0M417.4 81.1h0M429.0 81.1h0M440.6 81.1h0M452.2 81.1h0M463.8 81.1h0M475.4 81.1h0M487.0 81.1h0M498.6 81.1h0M510.1 81.1h0M521.7 81.1h0M533.3 81.1h0M544.9 81.1h0M556.5 81.1h0M568.1 81.1h0M579.7 81.1h0M591.3 81.1h0M602.9 81.1h0M614.5 81.1h0M626.1 81.1h0M637.7 81.1h0M649.3 81.1h0M660.9 81.1h0M672.5 81.1h0M684.1 81.1h0M695.7 81.1h0M707.2 81.1h0M718.8 81.1h0M730.4 81.1h0M742.0 81.1h0M753.6 81.1h0M765.2 81.1h0M776.8 81.1h0M788.4 81.1h0M800.0 81.1h0M811.6 81.1h0M823.2 81.1h0M834.8 81.1h0M846.4 81.1h0M858.0 81.1h0M869.6 81.1h0M881.2 81.1h0M892.8 81.1h0M904.3 81.1h0M915.9 81.1h0M927.5 81.1h0M939.1 81.1h0M950.7 81.1h0M962.3 81.1h0M973.9 81.1h0M985.5 81.1h0M997.1 81.1h0M92.8 92.7h0M104.3 92.7h0M115.9 92.7h0M127.5 92.7h0M139.1 92.7h0M150.7 92.7h0M162.3 92.7h0M173.9 92.7h0M185.5 92.7h0M197.1 92.7h0M208.7 92.7h0M220.3 92.7h0M231.9 92.7h0M243.5 92.7h0M255.1 92.7h0M266.7 92.7h0M278.3 92.7h0M289.9 92.7h0M301.4 92.7h0M313.0 92.7h0M324.6 92.7h0M336.2 92.7h0M347.8 92.7h0M359.4 92.7h0M371.0 92.7h0M382.6 92.7h0M394.2 92.7h0M405.8 92.7h0M417.4 92.7h0M429.0 92.7h0M440.6 92.7h0M452.2 92.7h0M463.8 92.7h0M475.4 92.7h0M487.0 92.7h0M498.6 92.7h0M510.1 92.7h0M521.7 92.7h0M533.3 92.7h0M544.9 92.7h0M556.5 92.7h0M568.1 92.7h0M579.7 92.7h0M591.3 92.7h0M602.9 92.7h0M614.5 92.7h0M626.1 92.7h0M637.7 92.7h0M649.3 92.7h0M660.9 92.7h0M672.5 92.7h0M684.1 92.7h0M695.7 92.7h0M707.2 92.7h0M718.8 92.7h0M730.4 92.7h0M742.0 92.7h0M753.6 92.7h0M765.2 92.7h0M776.8 92.7h0M788.4 92.7h0M800.0 92.7h0M811.6 92.7h0M823.2 92.7h0M834.8 92.7h0M846.4 92.7h0M858.0 92.7h0M869.6 92.7h0M881.2 92.7h0M892.8 92.7h0M904.3 92.7h0M915.9 92.7h0M927.5 92.7h0M939.1 92.7h0M950.7 92.7h0M962.3 92.7h0M973.9 92.7h0M985.5 92.7h0M997.1 92.7h0M81.2 104.3h0M92.8 104.3h0M104.3 104.3h0M115.9 104.3h0M127.5 104.3h0M139.1 104.3h0M150.7 104.3h0M162.3 104.3h0M173.9 104.3h0M185.5 104.3h0M197.1 104.3h0M208.7 104.3h0M220.3 104.3h0M231.9 104.3h0M243.5 104.3h0M255.1 104.3h0M266.7 104.3h0M278.3 104.3h0M289.9 104.3h0M301.4 104.3h0M313.0 104.3h0M324.6 104.3h0M336.2 104.3h0M347.8 104.3h0M359.4 104.3h0M371.0 104.3h0M382.6 104.3h0M394.2 104.3h0M405.8 104.3h0M417.4 104.3h0M429.0 104.3h0M440.6 104.3h0M452.2 104.3h0M463.8 104.3h0M475.4 104.3h0M487.0 104.3h0M498.6 104.3h0M510.1 104.3h0M521.7 104.3h0M533.3 104.3h0M544.9 104.3h0M556.5 104.3h0M568.1 104.3h0M579.7 104.3h0M591.3 104.3h0M602.9 104.3h0M614.5 104.3h0M626.1 104.3h0M637.7 104.3h0M649.3 104.3h0M660.9 104.3h0M672.5 104.3h0M684.1 104.3h0M695.7 104.3h0M707.2 104.3h0M718.8 104.3h0M730.4 104.3h0M742.0 104.3h0M753.6 104.3h0M765.2 104.3h0M776.8 104.3h0M788.4 104.3h0M800.0 104.3h0M811.6 104.3h0M823.2 104.3h0M834.8 104.3h0M846.4 104.3h0M858.0 104.3h0M869.6 104.3h0M881.2 104.3h0M892.8 104.3h0M904.3 104.3h0M915.9 104.3h0M927.5 104.3h0M939.1 104.3h0M950.7 104.3h0M962.3 104.3h0M973.9 104.3h0M985.5 104.3h0M997.1 104.3h0M104.3 115.9h0M115.9 115.9h0M127.5 115.9h0M139.1 115.9h0M150.7 115.9h0M162.3 115.9h0M173.9 115.9h0M185.5 115.9h0M197.1 115.9h0M208.7 115.9h0M220.3 115.9h0M231.9 115.9h0M243.5 115.9h0M255.1 115.9h0M266.7 115.9h0M278.3 115.9h0M289.9 115.9h0M301.4 115.9h0M313.0 115.9h0M347.8 115.9h0M382.6 115.9h0M394.2 115.9h0M405.8 115.9h0M417.4 115.9h0M429.0 115.9h0M440.6 115.9h0M452.2 115.9h0M487.0 115.9h0M498.6 115.9h0M510.1 115.9h0M521.7 115.9h0M533.3 115.9h0M544.9 115.9h0M556.5 115.9h0M568.1 115.9h0M579.7 115.9h0M591.3 115.9h0M602.9 115.9h0M614.5 115.9h0M626.1 115.9h0M637.7 115.9h0M649.3 115.9h0M660.9 115.9h0M672.5 115.9h0M684.1 115.9h0M695.7 115.9h0M707.2 115.9h0M718.8 115.9h0M730.4 115.9h0M742.0 115.9h0M753.6 115.9h0M765.2 115.9h0M776.8 115.9h0M788.4 115.9h0M800.0 115.9h0M811.6 115.9h0M823.2 115.9h0M834.8 115.9h0M846.4 115.9h0M858.0 115.9h0M869.6 115.9h0M881.2 115.9h0M892.8 115.9h0M904.3 115.9h0M915.9 115.9h0M927.5 115.9h0M939.1 115.9h0M950.7 115.9h0M962.3 115.9h0M973.9 115.9h0M985.5 115.9h0M997.1 115.9h0M92.8 127.4h0M104.3 127.4h0M115.9 127.4h0M127.5 127.4h0M139.1 127.4h0M150.7 127.4h0M162.3 127.4h0M173.9 127.4h0M185.5 127.4h0M220.3 127.4h0M231.9 127.4h0M243.5 127.4h0M255.1 127.4h0M266.7 127.4h0M278.3 127.4h0M289.9 127.4h0M301.4 127.4h0M382.6 127.4h0M394.2 127.4h0M405.8 127.4h0M417.4 127.4h0M429.0 127.4h0M440.6 127.4h0M475.4 127.4h0M487.0 127.4h0M498.6 127.4h0M510.1 127.4h0M521.7 127.4h0M533.3 127.4h0M544.9 127.4h0M556.5 127.4h0M568.1 127.4h0M579.7 127.4h0M591.3 127.4h0M602.9 127.4h0M614.5 127.4h0M626.1 127.4h0M637.7 127.4h0M649.3 127.4h0M660.9 127.4h0M672.5 127.4h0M684.1 127.4h0M695.7 127.4h0M707.2 127.4h0M718.8 127.4h0M730.4 127.4h0M742.0 127.4h0M753.6 127.4h0M765.2 127.4h0M776.8 127.4h0M788.4 127.4h0M800.0 127.4h0M811.6 127.4h0M823.2 127.4h0M834.8 127.4h0M846.4 127.4h0M858.0 127.4h0M869.6 127.4h0M881.2 127.4h0M892.8 127.4h0M904.3 127.4h0M915.9 127.4h0M927.5 127.4h0M939.1 127.4h0M950.7 127.4h0M962.3 127.4h0M973.9 127.4h0M985.5 127.4h0M997.1 127.4h0M46.4 139.0h0M58.0 139.0h0M69.6 139.0h0M81.2 139.0h0M92.8 139.0h0M104.3 139.0h0M115.9 139.0h0M185.5 139.0h0M197.1 139.0h0M231.9 139.0h0M243.5 139.0h0M255.1 139.0h0M266.7 139.0h0M278.3 139.0h0M289.9 139.0h0M301.4 139.0h0M405.8 139.0h0M417.4 139.0h0M429.0 139.0h0M440.6 139.0h0M487.0 139.0h0M498.6 139.0h0M510.1 139.0h0M521.7 139.0h0M533.3 139.0h0M544.9 139.0h0M556.5 139.0h0M568.1 139.0h0M579.7 139.0h0M591.3 139.0h0M602.9 139.0h0M614.5 139.0h0M626.1 139.0h0M637.7 139.0h0M649.3 139.0h0M660.9 139.0h0M672.5 139.0h0M684.1 139.0h0M695.7 139.0h0M707.2 139.0h0M718.8 139.0h0M730.4 139.0h0M742.0 139.0h0M753.6 139.0h0M765.2 139.0h0M776.8 139.0h0M788.4 139.0h0M800.0 139.0h0M811.6 139.0h0M823.2 139.0h0M834.8 139.0h0M846.4 139.0h0M858.0 139.0h0M869.6 139.0h0M881.2 139.0h0M892.8 139.0h0M904.3 139.0h0M915.9 139.0h0M927.5 139.0h0M939.1 139.0h0M950.7 139.0h0M962.3 139.0h0M973.9 139.0h0M985.5 139.0h0M997.1 139.0h0M46.4 150.6h0M58.0 150.6h0M69.6 150.6h0M81.2 150.6h0M92.8 150.6h0M104.3 150.6h0M208.7 150.6h0M220.3 150.6h0M243.5 150.6h0M255.1 150.6h0M266.7 150.6h0M278.3 150.6h0M289.9 150.6h0M301.4 150.6h0M336.2 150.6h0M347.8 150.6h0M359.4 150.6h0M371.0 150.6h0M405.8 150.6h0M417.4 150.6h0M429.0 150.6h0M440.6 150.6h0M452.2 150.6h0M498.6 150.6h0M510.1 150.6h0M521.7 150.6h0M533.3 150.6h0M544.9 150.6h0M556.5 150.6h0M568.1 150.6h0M579.7 150.6h0M591.3 150.6h0M602.9 150.6h0M614.5 150.6h0M626.1 150.6h0M637.7 150.6h0M649.3 150.6h0M660.9 150.6h0M672.5 150.6h0M684.1 150.6h0M695.7 150.6h0M707.2 150.6h0M718.8 150.6h0M730.4 150.6h0M742.0 150.6h0M753.6 150.6h0M765.2 150.6h0M776.8 150.6h0M788.4 150.6h0M800.0 150.6h0M811.6 150.6h0M823.2 150.6h0M834.8 150.6h0M846.4 150.6h0M858.0 150.6h0M869.6 150.6h0M881.2 150.6h0M892.8 150.6h0M904.3 150.6h0M915.9 150.6h0M927.5 150.6h0M939.1 150.6h0M950.7 150.6h0M962.3 150.6h0M973.9 150.6h0M985.5 150.6h0M997.1 150.6h0M34.8 162.2h0M46.4 162.2h0M58.0 162.2h0M69.6 162.2h0M81.2 162.2h0M92.8 162.2h0M220.3 162.2h0M255.1 162.2h0M266.7 162.2h0M301.4 162.2h0M313.0 162.2h0M324.6 162.2h0M336.2 162.2h0M347.8 162.2h0M359.4 162.2h0M371.0 162.2h0M382.6 162.2h0M394.2 162.2h0M405.8 162.2h0M417.4 162.2h0M429.0 162.2h0M440.6 162.2h0M452.2 162.2h0M498.6 162.2h0M510.1 162.2h0M521.7 162.2h0M533.3 162.2h0M544.9 162.2h0M556.5 162.2h0M568.1 162.2h0M579.7 162.2h0M591.3 162.2h0M602.9 162.2h0M614.5 162.2h0M626.1 162.2h0M637.7 162.2h0M649.3 162.2h0M660.9 162.2h0M672.5 162.2h0M684.1 162.2h0M695.7 162.2h0M707.2 162.2h0M718.8 162.2h0M730.4 162.2h0M742.0 162.2h0M753.6 162.2h0M765.2 162.2h0M776.8 162.2h0M788.4 162.2h0M800.0 162.2h0M811.6 162.2h0M823.2 162.2h0M834.8 162.2h0M846.4 162.2h0M858.0 162.2h0M869.6 162.2h0M881.2 162.2h0M892.8 162.2h0M904.3 162.2h0M915.9 162.2h0M927.5 162.2h0M939.1 162.2h0M950.7 162.2h0M962.3 162.2h0M985.5 162.2h0M46.4 173.8h0M58.0 173.8h0M69.6 173.8h0M81.2 173.8h0M92.8 173.8h0M197.1 173.8h0M208.7 173.8h0M266.7 173.8h0M301.4 173.8h0M313.0 173.8h0M324.6 173.8h0M336.2 173.8h0M347.8 173.8h0M359.4 173.8h0M371.0 173.8h0M382.6 173.8h0M394.2 173.8h0M405.8 173.8h0M417.4 173.8h0M429.0 173.8h0M440.6 173.8h0M452.2 173.8h0M498.6 173.8h0M510.1 173.8h0M521.7 173.8h0M533.3 173.8h0M544.9 173.8h0M556.5 173.8h0M568.1 173.8h0M579.7 173.8h0M591.3 173.8h0M602.9 173.8h0M614.5 173.8h0M626.1 173.8h0M637.7 173.8h0M649.3 173.8h0M660.9 173.8h0M672.5 173.8h0M684.1 173.8h0M695.7 173.8h0M707.2 173.8h0M718.8 173.8h0M730.4 173.8h0M742.0 173.8h0M753.6 173.8h0M765.2 173.8h0M776.8 173.8h0M788.4 173.8h0M800.0 173.8h0M811.6 173.8h0M823.2 173.8h0M834.8 173.8h0M846.4 173.8h0M858.0 173.8h0M869.6 173.8h0M881.2 173.8h0M892.8 173.8h0M904.3 173.8h0M915.9 173.8h0M927.5 173.8h0M939.1 173.8h0M950.7 173.8h0M58.0 185.4h0M115.9 185.4h0M127.5 185.4h0M139.1 185.4h0M150.7 185.4h0M162.3 185.4h0M173.9 185.4h0M336.2 185.4h0M347.8 185.4h0M371.0 185.4h0M382.6 185.4h0M394.2 185.4h0M405.8 185.4h0M417.4 185.4h0M429.0 185.4h0M440.6 185.4h0M452.2 185.4h0M463.8 185.4h0M475.4 185.4h0M487.0 185.4h0M498.6 185.4h0M510.1 185.4h0M521.7 185.4h0M533.3 185.4h0M544.9 185.4h0M556.5 185.4h0M568.1 185.4h0M579.7 185.4h0M591.3 185.4h0M602.9 185.4h0M614.5 185.4h0M626.1 185.4h0M637.7 185.4h0M649.3 185.4h0M660.9 185.4h0M672.5 185.4h0M684.1 185.4h0M695.7 185.4h0M707.2 185.4h0M718.8 185.4h0M730.4 185.4h0M742.0 185.4h0M753.6 185.4h0M765.2 185.4h0M776.8 185.4h0M788.4 185.4h0M800.0 185.4h0M811.6 185.4h0M823.2 185.4h0M834.8 185.4h0M846.4 185.4h0M858.0 185.4h0M869.6 185.4h0M881.2 185.4h0M892.8 185.4h0M904.3 185.4h0M915.9 185.4h0M927.5 185.4h0M939.1 185.4h0M950.7 185.4h0M962.3 185.4h0M973.9 185.4h0M58.0 197.0h0M69.6 197.0h0M81.2 197.0h0M92.8 197.0h0M104.3 197.0h0M115.9 197.0h0M127.5 197.0h0M139.1 197.0h0M150.7 197.0h0M162.3 197.0h0M173.9 197.0h0M371.0 197.0h0M382.6 197.0h0M394.2 197.0h0M405.8 197.0h0M417.4 197.0h0M429.0 197.0h0M440.6 197.0h0M452.2 197.0h0M463.8 197.0h0M475.4 197.0h0M487.0 197.0h0M498.6 197.0h0M510.1 197.0h0M521.7 197.0h0M533.3 197.0h0M544.9 197.0h0M556.5 197.0h0M568.1 197.0h0M579.7 197.0h0M591.3 197.0h0M602.9 197.0h0M614.5 197.0h0M626.1 197.0h0M637.7 197.0h0M649.3 197.0h0M660.9 197.0h0M672.5 197.0h0M684.1 197.0h0M695.7 197.0h0M707.2 197.0h0M718.8 197.0h0M730.4 197.0h0M742.0 197.0h0M753.6 197.0h0M765.2 197.0h0M776.8 197.0h0M788.4 197.0h0M800.0 197.0h0M811.6 197.0h0M823.2 197.0h0M834.8 197.0h0M846.4 197.0h0M858.0 197.0h0M869.6 197.0h0M881.2 197.0h0M892.8 197.0h0M904.3 197.0h0M915.9 197.0h0M927.5 197.0h0M939.1 197.0h0M950.7 197.0h0M962.3 197.0h0M46.4 208.6h0M58.0 208.6h0M69.6 208.6h0M81.2 208.6h0M92.8 208.6h0M104.3 208.6h0M115.9 208.6h0M127.5 208.6h0M139.1 208.6h0M150.7 208.6h0M162.3 208.6h0M173.9 208.6h0M359.4 208.6h0M371.0 208.6h0M382.6 208.6h0M394.2 208.6h0M405.8 208.6h0M417.4 208.6h0M429.0 208.6h0M440.6 208.6h0M452.2 208.6h0M463.8 208.6h0M475.4 208.6h0M487.0 208.6h0M498.6 208.6h0M510.1 208.6h0M521.7 208.6h0M533.3 208.6h0M544.9 208.6h0M556.5 208.6h0M568.1 208.6h0M579.7 208.6h0M591.3 208.6h0M602.9 208.6h0M614.5 208.6h0M626.1 208.6h0M637.7 208.6h0M649.3 208.6h0M660.9 208.6h0M672.5 208.6h0M684.1 208.6h0M695.7 208.6h0M707.2 208.6h0M718.8 208.6h0M730.4 208.6h0M742.0 208.6h0M753.6 208.6h0M765.2 208.6h0M776.8 208.6h0M788.4 208.6h0M800.0 208.6h0M811.6 208.6h0M823.2 208.6h0M834.8 208.6h0M846.4 208.6h0M858.0 208.6h0M869.6 208.6h0M881.2 208.6h0M892.8 208.6h0M904.3 208.6h0M915.9 208.6h0M927.5 208.6h0M939.1 208.6h0M950.7 208.6h0M962.3 208.6h0M973.9 208.6h0M34.8 220.1h0M46.4 220.1h0M58.0 220.1h0M69.6 220.1h0M81.2 220.1h0M92.8 220.1h0M104.3 220.1h0M115.9 220.1h0M127.5 220.1h0M139.1 220.1h0M150.7 220.1h0M162.3 220.1h0M173.9 220.1h0M185.5 220.1h0M197.1 220.1h0M208.7 220.1h0M255.1 220.1h0M266.7 220.1h0M278.3 220.1h0M359.4 220.1h0M371.0 220.1h0M382.6 220.1h0M394.2 220.1h0M405.8 220.1h0M417.4 220.1h0M429.0 220.1h0M440.6 220.1h0M452.2 220.1h0M463.8 220.1h0M475.4 220.1h0M487.0 220.1h0M498.6 220.1h0M510.1 220.1h0M521.7 220.1h0M533.3 220.1h0M544.9 220.1h0M556.5 220.1h0M568.1 220.1h0M579.7 220.1h0M591.3 220.1h0M602.9 220.1h0M614.5 220.1h0M626.1 220.1h0M637.7 220.1h0M649.3 220.1h0M660.9 220.1h0M672.5 220.1h0M684.1 220.1h0M695.7 220.1h0M707.2 220.1h0M718.8 220.1h0M730.4 220.1h0M742.0 220.1h0M753.6 220.1h0M765.2 220.1h0M776.8 220.1h0M788.4 220.1h0M800.0 220.1h0M811.6 220.1h0M823.2 220.1h0M834.8 220.1h0M846.4 220.1h0M858.0 220.1h0M869.6 220.1h0M881.2 220.1h0M892.8 220.1h0M904.3 220.1h0M915.9 220.1h0M927.5 220.1h0M939.1 220.1h0M950.7 220.1h0M962.3 220.1h0M973.9 220.1h0M34.8 231.7h0M46.4 231.7h0M58.0 231.7h0M69.6 231.7h0M81.2 231.7h0M92.8 231.7h0M104.3 231.7h0M115.9 231.7h0M127.5 231.7h0M139.1 231.7h0M150.7 231.7h0M162.3 231.7h0M173.9 231.7h0M185.5 231.7h0M197.1 231.7h0M208.7 231.7h0M220.3 231.7h0M231.9 231.7h0M243.5 231.7h0M255.1 231.7h0M266.7 231.7h0M278.3 231.7h0M289.9 231.7h0M301.4 231.7h0M313.0 231.7h0M324.6 231.7h0M336.2 231.7h0M347.8 231.7h0M359.4 231.7h0M371.0 231.7h0M382.6 231.7h0M394.2 231.7h0M405.8 231.7h0M417.4 231.7h0M429.0 231.7h0M440.6 231.7h0M452.2 231.7h0M475.4 231.7h0M487.0 231.7h0M498.6 231.7h0M510.1 231.7h0M521.7 231.7h0M533.3 231.7h0M544.9 231.7h0M556.5 231.7h0M568.1 231.7h0M579.7 231.7h0M591.3 231.7h0M602.9 231.7h0M614.5 231.7h0M626.1 231.7h0M637.7 231.7h0M649.3 231.7h0M660.9 231.7h0M672.5 231.7h0M684.1 231.7h0M695.7 231.7h0M707.2 231.7h0M718.8 231.7h0M730.4 231.7h0M742.0 231.7h0M753.6 231.7h0M765.2 231.7h0M776.8 231.7h0M788.4 231.7h0M800.0 231.7h0M811.6 231.7h0M823.2 231.7h0M834.8 231.7h0M846.4 231.7h0M858.0 231.7h0M869.6 231.7h0M881.2 231.7h0M892.8 231.7h0M904.3 231.7h0M915.9 231.7h0M927.5 231.7h0M939.1 231.7h0M950.7 231.7h0M962.3 231.7h0M973.9 231.7h0M23.2 243.3h0M34.8 243.3h0M46.4 243.3h0M58.0 243.3h0M69.6 243.3h0M81.2 243.3h0M92.8 243.3h0M104.3 243.3h0M115.9 243.3h0M127.5 243.3h0M139.1 243.3h0M150.7 243.3h0M162.3 243.3h0M173.9 243.3h0M185.5 243.3h0M197.1 243.3h0M208.7 243.3h0M220.3 243.3h0M231.9 243.3h0M243.5 243.3h0M255.1 243.3h0M266.7 243.3h0M278.3 243.3h0M289.9 243.3h0M301.4 243.3h0M313.0 243.3h0M324.6 243.3h0M336.2 243.3h0M347.8 243.3h0M359.4 243.3h0M371.0 243.3h0M382.6 243.3h0M394.2 243.3h0M405.8 243.3h0M417.4 243.3h0M429.0 243.3h0M440.6 243.3h0M452.2 243.3h0M475.4 243.3h0M487.0 243.3h0M498.6 243.3h0M510.1 243.3h0M521.7 243.3h0M533.3 243.3h0M544.9 243.3h0M556.5 243.3h0M568.1 243.3h0M579.7 243.3h0M591.3 243.3h0M602.9 243.3h0M614.5 243.3h0M626.1 243.3h0M637.7 243.3h0M649.3 243.3h0M660.9 243.3h0M672.5 243.3h0M684.1 243.3h0M695.7 243.3h0M707.2 243.3h0M718.8 243.3h0M730.4 243.3h0M742.0 243.3h0M753.6 243.3h0M765.2 243.3h0M776.8 243.3h0M788.4 243.3h0M800.0 243.3h0M811.6 243.3h0M823.2 243.3h0M834.8 243.3h0M846.4 243.3h0M858.0 243.3h0M869.6 243.3h0M881.2 243.3h0M892.8 243.3h0M904.3 243.3h0M915.9 243.3h0M927.5 243.3h0M939.1 243.3h0M950.7 243.3h0M962.3 243.3h0M973.9 243.3h0M11.6 254.9h0M23.2 254.9h0M34.8 254.9h0M46.4 254.9h0M58.0 254.9h0M69.6 254.9h0M81.2 254.9h0M92.8 254.9h0M104.3 254.9h0M115.9 254.9h0M127.5 254.9h0M139.1 254.9h0M150.7 254.9h0M162.3 254.9h0M173.9 254.9h0M185.5 254.9h0M197.1 254.9h0M208.7 254.9h0M220.3 254.9h0M231.9 254.9h0M243.5 254.9h0M255.1 254.9h0M266.7 254.9h0M278.3 254.9h0M289.9 254.9h0M301.4 254.9h0M313.0 254.9h0M324.6 254.9h0M336.2 254.9h0M371.0 254.9h0M382.6 254.9h0M394.2 254.9h0M405.8 254.9h0M417.4 254.9h0M429.0 254.9h0M440.6 254.9h0M452.2 254.9h0M498.6 254.9h0M521.7 254.9h0M533.3 254.9h0M544.9 254.9h0M556.5 254.9h0M568.1 254.9h0M579.7 254.9h0M591.3 254.9h0M602.9 254.9h0M614.5 254.9h0M626.1 254.9h0M637.7 254.9h0M649.3 254.9h0M660.9 254.9h0M672.5 254.9h0M684.1 254.9h0M695.7 254.9h0M707.2 254.9h0M718.8 254.9h0M730.4 254.9h0M742.0 254.9h0M753.6 254.9h0M765.2 254.9h0M776.8 254.9h0M788.4 254.9h0M800.0 254.9h0M811.6 254.9h0M823.2 254.9h0M834.8 254.9h0M846.4 254.9h0M858.0 254.9h0M869.6 254.9h0M881.2 254.9h0M892.8 254.9h0M904.3 254.9h0M915.9 254.9h0M927.5 254.9h0M939.1 254.9h0M950.7 254.9h0M962.3 254.9h0M0.0 266.5h0M11.6 266.5h0M23.2 266.5h0M34.8 266.5h0M46.4 266.5h0M58.0 266.5h0M69.6 266.5h0M81.2 266.5h0M92.8 266.5h0M104.3 266.5h0M115.9 266.5h0M127.5 266.5h0M139.1 266.5h0M150.7 266.5h0M162.3 266.5h0M173.9 266.5h0M185.5 266.5h0M197.1 266.5h0M208.7 266.5h0M220.3 266.5h0M231.9 266.5h0M243.5 266.5h0M255.1 266.5h0M266.7 266.5h0M278.3 266.5h0M289.9 266.5h0M301.4 266.5h0M313.0 266.5h0M324.6 266.5h0M336.2 266.5h0M347.8 266.5h0M371.0 266.5h0M382.6 266.5h0M394.2 266.5h0M405.8 266.5h0M417.4 266.5h0M429.0 266.5h0M440.6 266.5h0M452.2 266.5h0M463.8 266.5h0M475.4 266.5h0M544.9 266.5h0M591.3 266.5h0M602.9 266.5h0M614.5 266.5h0M626.1 266.5h0M637.7 266.5h0M649.3 266.5h0M660.9 266.5h0M672.5 266.5h0M684.1 266.5h0M695.7 266.5h0M707.2 266.5h0M718.8 266.5h0M730.4 266.5h0M742.0 266.5h0M753.6 266.5h0M765.2 266.5h0M776.8 266.5h0M788.4 266.5h0M800.0 266.5h0M811.6 266.5h0M823.2 266.5h0M834.8 266.5h0M846.4 266.5h0M858.0 266.5h0M869.6 266.5h0M881.2 266.5h0M892.8 266.5h0M904.3 266.5h0M915.9 266.5h0M927.5 266.5h0M939.1 266.5h0M950.7 266.5h0M962.3 266.5h0M0.0 278.1h0M11.6 278.1h0M23.2 278.1h0M34.8 278.1h0M46.4 278.1h0M58.0 278.1h0M69.6 278.1h0M81.2 278.1h0M92.8 278.1h0M104.3 278.1h0M115.9 278.1h0M127.5 278.1h0M139.1 278.1h0M150.7 278.1h0M162.3 278.1h0M173.9 278.1h0M185.5 278.1h0M197.1 278.1h0M208.7 278.1h0M220.3 278.1h0M231.9 278.1h0M243.5 278.1h0M255.1 278.1h0M266.7 278.1h0M278.3 278.1h0M289.9 278.1h0M301.4 278.1h0M313.0 278.1h0M324.6 278.1h0M336.2 278.1h0M347.8 278.1h0M382.6 278.1h0M394.2 278.1h0M405.8 278.1h0M417.4 278.1h0M429.0 278.1h0M440.6 278.1h0M452.2 278.1h0M463.8 278.1h0M475.4 278.1h0M487.0 278.1h0M498.6 278.1h0M510.1 278.1h0M521.7 278.1h0M602.9 278.1h0M614.5 278.1h0M626.1 278.1h0M637.7 278.1h0M649.3 278.1h0M660.9 278.1h0M672.5 278.1h0M684.1 278.1h0M695.7 278.1h0M707.2 278.1h0M718.8 278.1h0M730.4 278.1h0M742.0 278.1h0M753.6 278.1h0M765.2 278.1h0M776.8 278.1h0M788.4 278.1h0M800.0 278.1h0M811.6 278.1h0M823.2 278.1h0M834.8 278.1h0M846.4 278.1h0M858.0 278.1h0M869.6 278.1h0M881.2 278.1h0M892.8 278.1h0M904.3 278.1h0M915.9 278.1h0M927.5 278.1h0M939.1 278.1h0M950.7 278.1h0M973.9 278.1h0M0.0 289.7h0M11.6 289.7h0M23.2 289.7h0M34.8 289.7h0M46.4 289.7h0M58.0 289.7h0M69.6 289.7h0M81.2 289.7h0M92.8 289.7h0M104.3 289.7h0M115.9 289.7h0M127.5 289.7h0M139.1 289.7h0M150.7 289.7h0M162.3 289.7h0M173.9 289.7h0M185.5 289.7h0M197.1 289.7h0M208.7 289.7h0M220.3 289.7h0M231.9 289.7h0M243.5 289.7h0M255.1 289.7h0M266.7 289.7h0M278.3 289.7h0M289.9 289.7h0M301.4 289.7h0M313.0 289.7h0M324.6 289.7h0M336.2 289.7h0M347.8 289.7h0M359.4 289.7h0M394.2 289.7h0M405.8 289.7h0M417.4 289.7h0M429.0 289.7h0M440.6 289.7h0M452.2 289.7h0M463.8 289.7h0M475.4 289.7h0M487.0 289.7h0M498.6 289.7h0M510.1 289.7h0M521.7 289.7h0M533.3 289.7h0M614.5 289.7h0M626.1 289.7h0M637.7 289.7h0M649.3 289.7h0M660.9 289.7h0M672.5 289.7h0M684.1 289.7h0M695.7 289.7h0M707.2 289.7h0M718.8 289.7h0M730.4 289.7h0M742.0 289.7h0M753.6 289.7h0M776.8 289.7h0M788.4 289.7h0M800.0 289.7h0M811.6 289.7h0M823.2 289.7h0M834.8 289.7h0M846.4 289.7h0M858.0 289.7h0M869.6 289.7h0M881.2 289.7h0M892.8 289.7h0M904.3 289.7h0M915.9 289.7h0M0.0 301.2h0M11.6 301.2h0M23.2 301.2h0M34.8 301.2h0M46.4 301.2h0M58.0 301.2h0M69.6 301.2h0M81.2 301.2h0M92.8 301.2h0M104.3 301.2h0M115.9 301.2h0M127.5 301.2h0M139.1 301.2h0M150.7 301.2h0M162.3 301.2h0M173.9 301.2h0M185.5 301.2h0M197.1 301.2h0M208.7 301.2h0M220.3 301.2h0M231.9 301.2h0M243.5 301.2h0M255.1 301.2h0M266.7 301.2h0M278.3 301.2h0M289.9 301.2h0M301.4 301.2h0M313.0 301.2h0M324.6 301.2h0M336.2 301.2h0M347.8 301.2h0M359.4 301.2h0M394.2 301.2h0M405.8 301.2h0M417.4 301.2h0M429.0 301.2h0M440.6 301.2h0M452.2 301.2h0M463.8 301.2h0M475.4 301.2h0M487.0 301.2h0M498.6 301.2h0M510.1 301.2h0M637.7 301.2h0M649.3 301.2h0M660.9 301.2h0M672.5 301.2h0M684.1 301.2h0M695.7 301.2h0M707.2 301.2h0M718.8 301.2h0M776.8 301.2h0M788.4 301.2h0M800.0 301.2h0M811.6 301.2h0M823.2 301.2h0M834.8 301.2h0M846.4 301.2h0M858.0 301.2h0M869.6 301.2h0M0.0 312.8h0M11.6 312.8h0M23.2 312.8h0M34.8 312.8h0M46.4 312.8h0M58.0 312.8h0M69.6 312.8h0M81.2 312.8h0M92.8 312.8h0M104.3 312.8h0M115.9 312.8h0M127.5 312.8h0M139.1 312.8h0M150.7 312.8h0M162.3 312.8h0M173.9 312.8h0M185.5 312.8h0M197.1 312.8h0M208.7 312.8h0M220.3 312.8h0M231.9 312.8h0M243.5 312.8h0M255.1 312.8h0M266.7 312.8h0M278.3 312.8h0M289.9 312.8h0M301.4 312.8h0M313.0 312.8h0M324.6 312.8h0M336.2 312.8h0M347.8 312.8h0M359.4 312.8h0M371.0 312.8h0M405.8 312.8h0M417.4 312.8h0M429.0 312.8h0M440.6 312.8h0M452.2 312.8h0M463.8 312.8h0M475.4 312.8h0M487.0 312.8h0M498.6 312.8h0M510.1 312.8h0M637.7 312.8h0M649.3 312.8h0M660.9 312.8h0M672.5 312.8h0M684.1 312.8h0M695.7 312.8h0M707.2 312.8h0M788.4 312.8h0M800.0 312.8h0M811.6 312.8h0M823.2 312.8h0M834.8 312.8h0M846.4 312.8h0M858.0 312.8h0M892.8 312.8h0M0.0 324.4h0M11.6 324.4h0M23.2 324.4h0M34.8 324.4h0M46.4 324.4h0M58.0 324.4h0M69.6 324.4h0M81.2 324.4h0M92.8 324.4h0M104.3 324.4h0M115.9 324.4h0M127.5 324.4h0M139.1 324.4h0M150.7 324.4h0M162.3 324.4h0M173.9 324.4h0M185.5 324.4h0M197.1 324.4h0M208.7 324.4h0M220.3 324.4h0M231.9 324.4h0M243.5 324.4h0M255.1 324.4h0M266.7 324.4h0M278.3 324.4h0M289.9 324.4h0M301.4 324.4h0M313.0 324.4h0M324.6 324.4h0M336.2 324.4h0M347.8 324.4h0M359.4 324.4h0M371.0 324.4h0M382.6 324.4h0M417.4 324.4h0M429.0 324.4h0M440.6 324.4h0M452.2 324.4h0M463.8 324.4h0M475.4 324.4h0M487.0 324.4h0M498.6 324.4h0M637.7 324.4h0M649.3 324.4h0M660.9 324.4h0M672.5 324.4h0M684.1 324.4h0M695.7 324.4h0M788.4 324.4h0M800.0 324.4h0M811.6 324.4h0M823.2 324.4h0M834.8 324.4h0M846.4 324.4h0M858.0 324.4h0M869.6 324.4h0M973.9 324.4h0M985.5 324.4h0M0.0 336.0h0M11.6 336.0h0M23.2 336.0h0M34.8 336.0h0M46.4 336.0h0M58.0 336.0h0M69.6 336.0h0M81.2 336.0h0M92.8 336.0h0M104.3 336.0h0M115.9 336.0h0M127.5 336.0h0M139.1 336.0h0M150.7 336.0h0M162.3 336.0h0M173.9 336.0h0M185.5 336.0h0M197.1 336.0h0M208.7 336.0h0M220.3 336.0h0M231.9 336.0h0M243.5 336.0h0M255.1 336.0h0M266.7 336.0h0M278.3 336.0h0M289.9 336.0h0M301.4 336.0h0M313.0 336.0h0M324.6 336.0h0M336.2 336.0h0M347.8 336.0h0M359.4 336.0h0M371.0 336.0h0M382.6 336.0h0M417.4 336.0h0M429.0 336.0h0M440.6 336.0h0M452.2 336.0h0M463.8 336.0h0M475.4 336.0h0M637.7 336.0h0M649.3 336.0h0M660.9 336.0h0M672.5 336.0h0M811.6 336.0h0M823.2 336.0h0M834.8 336.0h0M846.4 336.0h0M858.0 336.0h0M869.6 336.0h0M881.2 336.0h0M973.9 336.0h0M0.0 347.6h0M11.6 347.6h0M23.2 347.6h0M34.8 347.6h0M46.4 347.6h0M58.0 347.6h0M69.6 347.6h0M81.2 347.6h0M92.8 347.6h0M104.3 347.6h0M115.9 347.6h0M127.5 347.6h0M139.1 347.6h0M150.7 347.6h0M162.3 347.6h0M173.9 347.6h0M185.5 347.6h0M197.1 347.6h0M208.7 347.6h0M220.3 347.6h0M231.9 347.6h0M243.5 347.6h0M255.1 347.6h0M266.7 347.6h0M278.3 347.6h0M289.9 347.6h0M301.4 347.6h0M313.0 347.6h0M324.6 347.6h0M336.2 347.6h0M347.8 347.6h0M359.4 347.6h0M371.0 347.6h0M382.6 347.6h0M394.2 347.6h0M417.4 347.6h0M429.0 347.6h0M440.6 347.6h0M452.2 347.6h0M649.3 347.6h0M660.9 347.6h0M672.5 347.6h0M823.2 347.6h0M834.8 347.6h0M846.4 347.6h0M858.0 347.6h0M869.6 347.6h0M881.2 347.6h0M985.5 347.6h0M0.0 359.2h0M11.6 359.2h0M23.2 359.2h0M34.8 359.2h0M46.4 359.2h0M58.0 359.2h0M69.6 359.2h0M81.2 359.2h0M92.8 359.2h0M104.3 359.2h0M115.9 359.2h0M127.5 359.2h0M139.1 359.2h0M150.7 359.2h0M162.3 359.2h0M173.9 359.2h0M185.5 359.2h0M197.1 359.2h0M208.7 359.2h0M220.3 359.2h0M231.9 359.2h0M243.5 359.2h0M255.1 359.2h0M266.7 359.2h0M278.3 359.2h0M289.9 359.2h0M301.4 359.2h0M313.0 359.2h0M324.6 359.2h0M336.2 359.2h0M347.8 359.2h0M359.4 359.2h0M371.0 359.2h0M382.6 359.2h0M394.2 359.2h0M405.8 359.2h0M649.3 359.2h0M660.9 359.2h0M672.5 359.2h0M823.2 359.2h0M846.4 359.2h0M858.0 359.2h0M869.6 359.2h0M881.2 359.2h0M892.8 359.2h0M0.0 370.8h0M11.6 370.8h0M23.2 370.8h0M34.8 370.8h0M46.4 370.8h0M58.0 370.8h0M69.6 370.8h0M81.2 370.8h0M92.8 370.8h0M104.3 370.8h0M115.9 370.8h0M127.5 370.8h0M139.1 370.8h0M150.7 370.8h0M162.3 370.8h0M173.9 370.8h0M185.5 370.8h0M197.1 370.8h0M208.7 370.8h0M220.3 370.8h0M231.9 370.8h0M243.5 370.8h0M255.1 370.8h0M266.7 370.8h0M278.3 370.8h0M289.9 370.8h0M301.4 370.8h0M313.0 370.8h0M324.6 370.8h0M336.2 370.8h0M347.8 370.8h0M359.4 370.8h0M371.0 370.8h0M382.6 370.8h0M394.2 370.8h0M405.8 370.8h0M417.4 370.8h0M440.6 370.8h0M452.2 370.8h0M463.8 370.8h0M660.9 370.8h0M672.5 370.8h0M858.0 370.8h0M869.6 370.8h0M881.2 370.8h0M985.5 370.8h0M11.6 382.3h0M23.2 382.3h0M34.8 382.3h0M46.4 382.3h0M58.0 382.3h0M69.6 382.3h0M81.2 382.3h0M92.8 382.3h0M104.3 382.3h0M115.9 382.3h0M127.5 382.3h0M139.1 382.3h0M150.7 382.3h0M162.3 382.3h0M173.9 382.3h0M185.5 382.3h0M197.1 382.3h0M208.7 382.3h0M220.3 382.3h0M231.9 382.3h0M243.5 382.3h0M255.1 382.3h0M266.7 382.3h0M278.3 382.3h0M289.9 382.3h0M301.4 382.3h0M313.0 382.3h0M324.6 382.3h0M336.2 382.3h0M347.8 382.3h0M359.4 382.3h0M371.0 382.3h0M382.6 382.3h0M394.2 382.3h0M405.8 382.3h0M417.4 382.3h0M429.0 382.3h0M440.6 382.3h0M452.2 382.3h0M463.8 382.3h0M660.9 382.3h0M672.5 382.3h0M684.1 382.3h0M823.2 382.3h0M11.6 393.9h0M23.2 393.9h0M34.8 393.9h0M46.4 393.9h0M58.0 393.9h0M69.6 393.9h0M81.2 393.9h0M92.8 393.9h0M104.3 393.9h0M115.9 393.9h0M127.5 393.9h0M139.1 393.9h0M150.7 393.9h0M162.3 393.9h0M173.9 393.9h0M185.5 393.9h0M197.1 393.9h0M208.7 393.9h0M220.3 393.9h0M231.9 393.9h0M243.5 393.9h0M255.1 393.9h0M266.7 393.9h0M278.3 393.9h0M289.9 393.9h0M301.4 393.9h0M313.0 393.9h0M324.6 393.9h0M336.2 393.9h0M347.8 393.9h0M359.4 393.9h0M371.0 393.9h0M382.6 393.9h0M394.2 393.9h0M405.8 393.9h0M417.4 393.9h0M429.0 393.9h0M440.6 393.9h0M452.2 393.9h0M684.1 393.9h0M823.2 393.9h0M34.8 405.5h0M46.4 405.5h0M58.0 405.5h0M69.6 405.5h0M81.2 405.5h0M92.8 405.5h0M104.3 405.5h0M139.1 405.5h0M150.7 405.5h0M162.3 405.5h0M173.9 405.5h0M185.5 405.5h0M197.1 405.5h0M208.7 405.5h0M220.3 405.5h0M231.9 405.5h0M243.5 405.5h0M255.1 405.5h0M266.7 405.5h0M278.3 405.5h0M289.9 405.5h0M301.4 405.5h0M313.0 405.5h0M324.6 405.5h0M336.2 405.5h0M347.8 405.5h0M359.4 405.5h0M371.0 405.5h0M382.6 405.5h0M394.2 405.5h0M405.8 405.5h0M417.4 405.5h0M429.0 405.5h0M440.6 405.5h0M452.2 405.5h0M684.1 405.5h0M834.8 405.5h0M950.7 405.5h0M46.4 417.1h0M150.7 417.1h0M173.9 417.1h0M185.5 417.1h0M197.1 417.1h0M208.7 417.1h0M220.3 417.1h0M231.9 417.1h0M243.5 417.1h0M255.1 417.1h0M266.7 417.1h0M278.3 417.1h0M289.9 417.1h0M301.4 417.1h0M313.0 417.1h0M324.6 417.1h0M336.2 417.1h0M347.8 417.1h0M359.4 417.1h0M371.0 417.1h0M382.6 417.1h0M394.2 417.1h0M405.8 417.1h0M417.4 417.1h0M429.0 417.1h0M440.6 417.1h0M800.0 417.1h0M811.6 417.1h0M834.8 417.1h0M846.4 417.1h0M939.1 417.1h0M950.7 417.1h0"/></svg>
+    <div class="pin up" style="left:11.85%;top:22.67%"><i></i><span>Paris<small>Next</small></span></div>
+    <div class="pin up" style="left:24.97%;top:29.62%"><i></i><span>Belgrade<small>Next</small></span></div>
+    <div class="pin dn" style="left:34.09%;top:47.1%"><i></i><span>Cyprus<small>Next</small></span></div>
+    <div class="pin live lt" style="left:88.55%;top:79.21%"><i></i><span>Da Nang<small>Live · alpha</small></span></div>
+  </div>
+  <div class="citylist">
+    <div class="live rv"><b>Da Nang</b><small>Live · alpha</small><p>Rides and trainings with the local sports community.</p></div>
+    <div class="rv"><b>Paris</b><small>Next</small><p>Students and newcomers: rides, rooms, the week’s plans.</p></div>
+    <div class="rv"><b>Belgrade</b><small>Next</small><p>Getting set up in a new city without six apps.</p></div>
+    <div class="rv"><b>Cyprus</b><small>Next</small><p>Everyday errands for people who just moved in.</p></div>
+  </div>
+  <div class="mapnote rv">
+    <p class="dim">Your city isn’t here? Join the list and pick “Somewhere else”.</p>
+    <a class="btn" href="#join" data-other>Vote for your city</a>
+  </div>
+</div></section>
+
+<!-- 7. вопросы -->
+<section class="sec" id="faq" style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head rv"><h2>Questions</h2></div>
+  <div class="faq">
+    <div class="rv"><h3>When is the app out?</h3><p>We don’t have a date we’d promise yet. People on the list hear first, and cities with the most people on the list get it first.</p></div>
+    <div class="rv"><h3>What can she do today?</h3><p>In the Da Nang alpha: Grab rides and booking a training at your club. New things ship every week; anything not live is marked “in build”.</p></div>
+    <div class="rv"><h3>Do I need an invite?</h3><p>The alpha is invite only. Have a code from a friend? Tap “I have an invite code” in the form. No code? Join the list, it’s free.</p></div>
+    <div class="rv"><h3>Does it cost anything?</h3><p>Joining the list is free. If anything inside the app costs money, you see the price before you tap.</p></div>
+    <div class="rv"><h3>What happens to my data?</h3><p>Your Altgirl is yours alone. What she learns is kept on your phone where possible. We don’t sell it.</p></div>
+    <div class="rv"><h3>Who makes Altgirl?</h3><p>YO:Labs, a small lab building assistants for everyday life. Altgirl is our first product.</p></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><a href="index.html">Altgirl</a> · <a href="https://yomarina.github.io/yo-labs-site/">YO:Labs</a> · <a href="https://x.com/yo_altgirl">X</a></p>
+  <p class="small faint">Less apps, more life. © YO:Labs</p>
+</div></footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#join">Get the app first</a></div>
+
+<script>
+/* Заявки: если FORM_ENDPOINT пуст — демо-режим, сохраняем в браузере (как на index.html). */
+const FORM_ENDPOINT = "";
+(function(){
+  var f=document.querySelector('.form'),pick={os:'',city:''},other=document.getElementById('othercity');
+  var ref=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,12);
+  var NAMES={danang:'Da Nang',paris:'Paris',belgrade:'Belgrade',cyprus:'Cyprus'};
+  f.querySelectorAll('.chips').forEach(function(g){g.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    c.setAttribute('aria-pressed','true');pick[g.dataset.group]=c.dataset.v;
+    if(g.dataset.group==='city'){other.hidden=c.dataset.v!=='other';if(c.dataset.v==='other')other.focus()}
+  })})});
+  document.querySelectorAll('[data-other]').forEach(function(a){a.addEventListener('click',function(){
+    var c=f.querySelector('[data-group=city] [data-v=other]');setTimeout(function(){c.click()},450)})});
+  var cw=document.getElementById('codewrap');
+  document.getElementById('havecode').addEventListener('click',function(){cw.hidden=!cw.hidden;if(!cw.hidden)document.getElementById('code').focus()});
+  if(ref){cw.hidden=false;document.getElementById('code').value=ref}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var c=document.getElementById('email'),v=c.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){c.classList.add('err');c.focus();return}c.classList.remove('err');
+    var city=pick.city==='other'?('o:'+other.value.trim().toLowerCase().replace(/[^a-zÀ-ɏ -]/g,'').slice(0,14)):pick.city;
+    var code=(document.getElementById('code').value||ref).toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,12);
+    var page=('altgirl-app|'+(pick.os||'-')+'|'+(city||'-')+(code?'|ref:'+code:'')).slice(0,40);
+    var data={contact:v,role:'user',page:page,ts:new Date().toISOString(),website:f.querySelector('[name=website]').value};
+    var done=function(){f.style.display='none';var ok=document.querySelector('.ok');
+      var where=NAMES[pick.city]?(' in '+NAMES[pick.city]):'';var dev=pick.os==='ios'?'iPhone':pick.os==='android'?'Android':'your phone';
+      document.getElementById('okmsg').textContent='We’ll email you when the app is ready for '+dev+where+'.';ok.classList.add('show');ok.focus&&ok.setAttribute('tabindex','-1');ok.focus()};
+    var fail=function(){c.classList.add('err');c.focus()};
+    if(FORM_ENDPOINT){fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){r.ok?done():fail()},fail)}
+    else{try{var a=JSON.parse(localStorage.getItem('yo_leads')||'[]');a.push(data);localStorage.setItem('yo_leads',JSON.stringify(a))}catch(_){}done()}
+  });
+  /* липкая кнопка: видна после первого экрана, прячется у формы */
+  var s=document.getElementById('sticky'),hero=document.querySelector('.hero'),join=document.getElementById('join'),past=false,near=false;
+  function upd(){s.classList.toggle('on',past&&!near)}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){past=!es[0].isIntersecting;upd()}).observe(hero);
+    new IntersectionObserver(function(es){near=es[0].isIntersecting;upd()}).observe(join);
+  }
+})();
+/* появление блоков и сообщений в чате */
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('.scr').forEach(function(s){s.classList.add('go')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('.scr').forEach(function(s){s.querySelectorAll('.m').forEach(function(m,i){m.style.transitionDelay=(i*0.35)+'s'});
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)s.classList.add('go')})},{threshold:.35}).observe(s)});
+})();
+</script>
+</body>
+</html>
