@@ -408,7 +408,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
   .mpose{display:block;margin:1.4rem auto 0;width:100%;text-align:center}
   .mpose img{display:inline-block;height:auto;max-height:34vh;width:auto;max-width:78vw;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
   .mhero{display:grid;place-items:center;position:relative;width:min(16rem,66vw);aspect-ratio:1;margin:0 auto 1.6rem}
-  .mhero .disc{width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:url(assets/poses-trim/phone.webp) 50% 6%/150% auto no-repeat,radial-gradient(circle at 50% 30%,#6b57f6,#141540 72%);
+  .mhero .disc{width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:url(assets/poses-sm/phone.webp) 50% 6%/150% auto no-repeat,radial-gradient(circle at 50% 30%,#6b57f6,#141540 72%);
     box-shadow:0 0 0 2px #d1f931,0 0 0 9px rgba(209,249,49,.12),0 20px 50px rgba(107,87,246,.55);animation:bob 4.5s ease-in-out infinite}
   .mhero .ring{position:absolute;inset:0;animation:orbit 22s linear infinite}
   .mhero .ring i{position:absolute;width:2.6rem;height:2.6rem;border-radius:28%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:counter 22s linear infinite}
@@ -470,6 +470,15 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
   .yo-citylist .live small{color:var(--lime)}.yo-citylist .progress small{color:#B68EFF}
 }
 @media(prefers-reduced-motion:reduce){.yo-node{opacity:1;transform:none;transition:none}.yo-orbit,.yo-orbit::after{animation:none}}
+
+/* телефон: поля без автозума iOS, зоны нажатия от 44px */
+@media(max-width:760px){
+  .join input[type=email],.join input[type=text]{font-size:16px;min-height:48px}
+  .chip{min-height:44px;padding:.75rem .9rem}
+  .cta{min-height:48px}
+  .tlink{min-height:44px;display:inline-flex;align-items:center}
+  summary{min-height:44px}
+}
 </style>
 <!-- PostHog: pageviews only on yo.finance (no autocapture, no recordings); URLs are sent without query and hash. -->
 <script>
@@ -493,13 +502,14 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
   <div class="globe"></div>
   <svg class="orbits" viewBox="0 0 600 600"><ellipse cx="300" cy="330" rx="290" ry="95" transform="rotate(-8 300 330)"/><ellipse cx="300" cy="330" rx="270" ry="120" transform="rotate(14 300 330)"/></svg>
   <div class="toys">
-    <img class="t1" src="assets/toys/obj-star.webp" alt=""><img class="t2" src="assets/toys/obj-heart.webp" alt="">
-    <img class="t3" src="assets/toys/obj-bubble.webp" alt=""><img class="t4" src="assets/toys/obj-sparkle.webp" alt="">
-    <img class="t5" src="assets/toys/obj-smiley.webp" alt=""><img class="t6" src="assets/toys/obj-coin.webp" alt="">
-    <img class="t7" src="assets/toys/obj-flower.webp" alt=""><img class="t8" src="assets/toys/obj-cursor.webp" alt="">
-    <img class="t9" src="assets/toys/obj-sparkle.webp" alt="">
+    <img class="t1" data-src="assets/toys/obj-star.webp" alt=""><img class="t2" data-src="assets/toys/obj-heart.webp" alt="">
+    <img class="t3" data-src="assets/toys/obj-bubble.webp" alt=""><img class="t4" data-src="assets/toys/obj-sparkle.webp" alt="">
+    <img class="t5" data-src="assets/toys/obj-smiley.webp" alt=""><img class="t6" data-src="assets/toys/obj-coin.webp" alt="">
+    <img class="t7" data-src="assets/toys/obj-flower.webp" alt=""><img class="t8" data-src="assets/toys/obj-cursor.webp" alt="">
+    <img class="t9" data-src="assets/toys/obj-sparkle.webp" alt="">
   </div>
-  <img id="pose" src="assets/poses-trim/phone.webp" alt="">
+  <img id="pose" data-src="assets/poses-trim/phone.webp" alt="">
+  <script>if(!matchMedia('(max-width:760px)').matches)document.querySelectorAll('.mascot img[data-src]').forEach(function(i){i.src=i.dataset.src})</script>
 </div>
 
 <header><div class="wrap">
@@ -538,7 +548,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <div class="duo">
     <div class="phone short" aria-label="Altgirl app: a training tomorrow at 18:30 and a Grab ride at 18:00, both done">
       <div class="scr">
-        <div class="ptop"><img src="assets/app-avatar.webp" alt=""><span class="sp"></span></div>
+        <div class="ptop"><img src="assets/app-avatar-sm.webp" alt=""><span class="sp"></span></div>
         <div class="thread">
           <p class="m me">Training tomorrow after 6, and a ride there</p>
           <p class="m her">club by the beach has 18:30. Grab picks you up at 18:00</p>
@@ -587,7 +597,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <div class="duo">
     <div class="phone" aria-label="Altgirl app: padel tomorrow evening, three games to pick from">
       <div class="scr">
-        <div class="ptop"><img src="assets/app-avatar.webp" alt=""><span class="sp"></span><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"><rect x="5" y="5" width="14" height="14" rx="3"/></svg></i><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></i></div>
+        <div class="ptop"><img src="assets/app-avatar-sm.webp" alt=""><span class="sp"></span><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"><rect x="5" y="5" width="14" height="14" rx="3"/></svg></i><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></i></div>
         <div class="thread">
           <p class="m me">I want a training tomorrow evening</p>
           <p class="m her">what kind: padel, running or yoga?</p>
@@ -613,7 +623,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <div class="duo">
     <div class="phone short" aria-label="Altgirl app: one message books padel, two taxis and dinner, four steps done">
       <div class="scr">
-        <div class="ptop"><img src="assets/app-avatar.webp" alt=""><span class="sp"></span></div>
+        <div class="ptop"><img src="assets/app-avatar-sm.webp" alt=""><span class="sp"></span></div>
         <div class="thread">
           <p class="m me">Padel tomorrow at 18:30, a taxi there and back, then food to my place</p>
           <p class="m her">on it: court, rides both ways, dinner after the game</p>
@@ -638,7 +648,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <h2>She learns from you. <span class="hl"><span>Only you.</span></span></h2>
     <p class="dim">Kept on your phone where possible. Never sold.</p>
     <div class="usual panel">
-      <div class="u-her"><img src="assets/app-avatar.webp" alt=""><p>padel’s done at 19:30. the usual pho from <b>your spot by the beach</b> to your apartment after?</p></div>
+      <div class="u-her"><img src="assets/app-avatar-sm.webp" alt=""><p>padel’s done at 19:30. the usual pho from <b>your spot by the beach</b> to your apartment after?</p></div>
       <div class="u-me">yes, same as always</div>
       <div class="u-ok"><i>✓</i>Food order placed · delivery to your apartment, ~20:00</div>
     </div>
@@ -1067,7 +1077,7 @@ document.querySelectorAll('.phone').forEach(function(p){var ms=p.querySelectorAl
  var FULL={padel:'turn-01',phone:'wave-phone',reach:'wave-phone'};
  document.querySelectorAll('section[data-pose]').forEach(function(s){var n=s.dataset.pose;if(n==='none'||s.classList.contains('hero')||s.id==='card'||s.id==='faq'||s.querySelector('.phone,.applist,.steps-shot,.usual'))return;
   n=FULL[n]||n;var box=s.querySelector('.one')||s.querySelector('.wrap');if(!box)return;
-  var f=document.createElement('div');f.className='mpose';f.innerHTML='<img src="assets/poses-trim/'+n+'.webp" alt="" loading="lazy">';box.appendChild(f)});
+  var f=document.createElement('div');f.className='mpose';f.innerHTML='<img src="assets/poses-sm/'+n+'.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'assets/poses-trim/'+n+'.webp\'">';box.appendChild(f)});
 })();
 </script>
 <script>
