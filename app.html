@@ -489,7 +489,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <h1><span class="box">Less apps,</span><br><span class="hl"><span>more life.</span></span></h1>
     
     <p class="lead"><b>One chat for life in a new city.</b> She books the court, calls the ride and remembers the rest.</p>
-    <p class="lead" style="font-size:1rem">The phone app is on its way. Join the list and get it first.</p>
+    <p class="lead" style="font-size:1rem">The iPhone beta is coming on TestFlight. Join the list and get it first.</p>
     <div style="display:flex;gap:.75rem;flex-wrap:wrap"><a class="cta solid" href="#join">Get the app first ↓</a><a class="tlink" href="#chat">See how it works</a></div>
   </div>
 </div></section>
@@ -653,20 +653,25 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 </svg></div></div><div class="wrap">
   <div class="one usp panel">
 
+    <span class="tag build mono">Coming next</span>
     <h2>Every swipe makes her <span class="hl"><span>smarter.</span></span></h2>
     <ul class="ulist">
       <li><span><b>She pays for you.</b> On your limits, one tap to confirm.</span></li>
       <li><span><b>One card wherever you land.</b></span></li>
     </ul>
-    <div id="join" class="joinbox">
+    <p class="fine">Cards will be issued by licensed partners. YO:Labs is not a bank.</p>
+  </div>
+</div></section>
+
+<!-- 6c. вейтлист TestFlight: единственная форма на странице -->
+<section class="slide" id="join" data-pose="phone"><div class="wrap">
+  <div class="one">
+
+    <h2>Get the iPhone beta <span class="hl"><span>first.</span></span></h2>
+    <p class="dim">Altgirl is coming to iPhone through TestFlight, Apple’s app for beta versions. Leave your email and we’ll send you an invite when the beta opens.</p>
+    <div class="joinbox">
       <form class="join panel" novalidate>
-        <input type="email" name="contact" id="email" placeholder="your@email.com" autocomplete="email" aria-label="Email" required>
-        <div class="codewrap" hidden><input type="text" name="code" id="code" placeholder="Invite code" autocomplete="off" autocapitalize="characters" aria-label="Invite code"></div>
-        <label class="q mono" id="osq">Your phone</label>
-        <div class="chips" role="group" aria-labelledby="osq">
-          <button type="button" class="chip os" data-os="ios" aria-pressed="false">iPhone</button>
-          <button type="button" class="chip os" data-os="android" aria-pressed="false">Android</button>
-        </div>
+        <input type="email" name="contact" id="email" placeholder="your@email.com" autocomplete="email" aria-label="Email for the TestFlight invite" required>
         <label class="q mono" id="cityq">Where do you live now?</label>
         <div class="chips" role="group" aria-labelledby="cityq">
           <button type="button" class="chip" data-city="danang" aria-pressed="false">Da Nang</button>
@@ -676,17 +681,15 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
           <button type="button" class="chip" data-city="other" aria-pressed="false">Somewhere else</button>
         </div>
         <input type="text" name="othercity" id="othercity" placeholder="Which city? Type it here" aria-label="Your city" hidden>
-        <input type="checkbox" id="reserve" name="reserve" checked hidden>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="cta solid" type="submit" id="go">Get the app first</button>
-        <p class="fine">Free. We email you when the app is ready. Holds your card too. <button type="button" class="linkbtn" id="havecode">I have an invite code</button></p>
+        <button class="cta solid" type="submit" id="go">Join the TestFlight list</button>
+        <p class="fine">Free. iPhone only for now; Android comes later.</p>
       </form>
       <div class="ok panel" role="status">
-        <h3>You’re in.</h3>
-        <p class="dim">We’ll email you when the app is ready for your phone. <span class="okcard" hidden>Your card reservation is saved too.</span></p>
+        <h3>You’re on the list.</h3>
+        <p class="dim">We’ll send the TestFlight invite to <b id="okmail"></b> when the beta opens.</p>
       </div>
     </div>
-    <p class="fine">Cards will be issued by licensed partners. YO:Labs is not a bank.</p>
   </div>
 </div></section>
 
@@ -720,11 +723,11 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 <section id="faq" data-pose="turn-01"><div class="wrap">
   <div class="head"><h2>Before you <span class="hl"><span>sign up</span></span></h2></div>
   <div class="faq">
-    <details open><summary>How do I get in?</summary><p>With a code from a friend or a local guide. No code? Leave your email in the form above: it’s free, you get in today, and we hold a card for you.</p></details>
+    <details open><summary>How do I get in?</summary><p>With a code from a friend or a local guide. No code? Join the TestFlight list below: it’s free, and you get the iPhone beta invite first.</p></details>
     <details><summary>What can she do today?</summary><p>In the Da Nang alpha: Grab rides and booking a training at your club. New scenarios ship every week; anything not live yet is marked “in build”.</p></details>
-    <details><summary>When is the phone app out?</summary><p>We won’t promise a date we can’t keep. People on the list get it first, city by city.</p></details>
+    <details><summary>How does TestFlight work?</summary><p>TestFlight is Apple’s app for beta versions. When the beta opens, we email you an invite; open it on your iPhone, install TestFlight and then Altgirl. Android comes later. We won’t promise a date we can’t keep.</p></details>
     <details><summary>What happens to my data?</summary><p>Your Altgirl is separate from everyone else’s. What she learns is kept on your phone where possible. We don’t sell it.</p></details>
-    <details><summary>Is the card a bank card?</summary><p>It will be issued by licensed partners; YO:Labs is not a bank. Pricing, networks and countries come before launch. Reserving is free, and you can cancel any time.</p></details>
+    <details><summary>Is the card a bank card?</summary><p>It will be issued by licensed partners; YO:Labs is not a bank. Pricing, networks and countries come before launch.</p></details>
   </div>
 </div></section>
 
@@ -748,22 +751,16 @@ const FORM_ENDPOINT = "";
 (function(){
   var f=document.querySelector('form.join'),city='',other=document.getElementById('othercity');
   var ref=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,12);
-  var os='';f.querySelectorAll('.chip.os').forEach(function(c){c.addEventListener('click',function(){f.querySelectorAll('.chip.os').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');os=c.dataset.os})});
   f.querySelectorAll('.chip[data-city]').forEach(function(c){c.addEventListener('click',function(){
     f.querySelectorAll('.chip[data-city]').forEach(function(x){x.setAttribute('aria-pressed','false')});
     c.setAttribute('aria-pressed','true');city=c.dataset.city;other.hidden=city!=='other';if(city==='other')other.focus();});});
-  document.querySelectorAll('[data-reserve]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('reserve').checked=true;setTimeout(function(){document.getElementById('email').focus({preventScroll:true})},400)})});
-  document.getElementById('havecode').addEventListener('click',function(){var w=f.querySelector('.codewrap'),r=document.getElementById('reserve'),b=document.getElementById('go');w.hidden=!w.hidden;r.checked=w.hidden;b.textContent=w.hidden?'Get the app first':'Join with my code';this.textContent=w.hidden?'I have an invite code':'No code? Reserve the card instead';if(!w.hidden)document.getElementById('code').focus()});
-  if(ref){document.getElementById('havecode').click();document.getElementById('code').value=ref}
   f.addEventListener('submit',function(e){e.preventDefault();
     var c=f.querySelector('[name=contact]'),v=c.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){c.classList.add('err');c.focus();return}c.classList.remove('err');
     var cv=city==='other'?('o:'+other.value.trim().toLowerCase().replace(/[^a-zÀ-ɏ -]/g,'').slice(0,14)):city;
-    var reserve=document.getElementById('reserve').checked;
-    var code=(document.getElementById('code').value||ref).toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,12);
-    var page=('altgirl-app|'+(os||'-')+'|'+(cv||'-')+(reserve?'|card':'')+(code?'|ref:'+code:'')).slice(0,40);
+    var page=('testflight|'+(cv||'-')+(ref?'|ref:'+ref:'')).slice(0,40);
     var data={contact:v,role:'user',page:page,ts:new Date().toISOString(),website:f.querySelector('[name=website]').value};
-    var done=function(){f.style.display='none';var ok=document.querySelector('.ok');ok.classList.add('show');if(reserve)ok.querySelector('.okcard').hidden=false};
+    var done=function(){f.style.display='none';document.getElementById('okmail').textContent=v;document.querySelector('.ok').classList.add('show')};
     var fail=function(){c.classList.add('err');c.focus()};
     if(FORM_ENDPOINT){fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){r.ok?done():fail()},fail)}
     else{try{var a=JSON.parse(localStorage.getItem('yo_leads')||'[]');a.push(data);localStorage.setItem('yo_leads',JSON.stringify(a))}catch(_){}done()}
