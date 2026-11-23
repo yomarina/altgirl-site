@@ -489,7 +489,7 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
     <h1><span class="box">Less apps,</span><br><span class="hl"><span>more life.</span></span></h1>
     
     <p class="lead"><b>One chat for life in a new city.</b> She books the court, calls the ride and remembers the rest.</p>
-    <p class="lead" style="font-size:1rem">The iPhone beta is coming on TestFlight. Join the list and get it first.</p>
+    <p class="lead" style="font-size:1rem">The beta for iPhone and Android is on its way. Join the list and get it first.</p>
     <div style="display:flex;gap:.75rem;flex-wrap:wrap"><a class="cta solid" href="#join">Get the app first ↓</a><a class="tlink" href="#chat">See how it works</a></div>
   </div>
 </div></section>
@@ -667,11 +667,11 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 <section class="slide" id="join" data-pose="phone"><div class="wrap">
   <div class="one">
 
-    <h2>Get the iPhone beta <span class="hl"><span>first.</span></span></h2>
-    <p class="dim">Altgirl is coming to iPhone through TestFlight, Apple’s app for beta versions. Leave your email and we’ll send you an invite when the beta opens.</p>
+    <h2>Get the beta <span class="hl"><span>first.</span></span></h2>
+    <p class="dim">Altgirl is coming to iPhone and Android at the same time. Leave your email and we’ll send you a beta invite when it opens: through TestFlight on iPhone, through Google Play on Android.</p>
     <div class="joinbox">
       <form class="join panel" novalidate>
-        <input type="email" name="contact" id="email" placeholder="your@email.com" autocomplete="email" aria-label="Email for the TestFlight invite" required>
+        <input type="email" name="contact" id="email" placeholder="your@email.com" autocomplete="email" aria-label="Email for the beta invite" required>
         <label class="q mono" id="cityq">Where do you live now?</label>
         <div class="chips" role="group" aria-labelledby="cityq">
           <button type="button" class="chip" data-city="danang" aria-pressed="false">Da Nang</button>
@@ -682,12 +682,12 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
         </div>
         <input type="text" name="othercity" id="othercity" placeholder="Which city? Type it here" aria-label="Your city" hidden>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="cta solid" type="submit" id="go">Join the TestFlight list</button>
-        <p class="fine">Free. iPhone only for now; Android comes later.</p>
+        <button class="cta solid" type="submit" id="go">Join the beta list</button>
+        <p class="fine">Free. Works for iPhone and Android.</p>
       </form>
       <div class="ok panel" role="status">
         <h3>You’re on the list.</h3>
-        <p class="dim">We’ll send the TestFlight invite to <b id="okmail"></b> when the beta opens.</p>
+        <p class="dim">We’ll send the beta invite to <b id="okmail"></b> when it opens.</p>
       </div>
     </div>
   </div>
@@ -723,9 +723,9 @@ footer .flogo{height:6.5rem;width:auto;display:block;flex-basis:100%;max-width:m
 <section id="faq" data-pose="turn-01"><div class="wrap">
   <div class="head"><h2>Before you <span class="hl"><span>sign up</span></span></h2></div>
   <div class="faq">
-    <details open><summary>How do I get in?</summary><p>With a code from a friend or a local guide. No code? Join the TestFlight list below: it’s free, and you get the iPhone beta invite first.</p></details>
+    <details open><summary>How do I get in?</summary><p>With a code from a friend or a local guide. No code? Join the beta list below: it’s free, and you get the invite first.</p></details>
     <details><summary>What can she do today?</summary><p>In the Da Nang alpha: Grab rides and booking a training at your club. New scenarios ship every week; anything not live yet is marked “in build”.</p></details>
-    <details><summary>How does TestFlight work?</summary><p>TestFlight is Apple’s app for beta versions. When the beta opens, we email you an invite; open it on your iPhone, install TestFlight and then Altgirl. Android comes later. We won’t promise a date we can’t keep.</p></details>
+    <details><summary>How does the beta work?</summary><p>It opens on iPhone and Android at the same time. When it does, we email you an invite: on iPhone it comes through TestFlight, Apple’s app for beta versions; on Android, through Google Play. We won’t promise a date we can’t keep.</p></details>
     <details><summary>What happens to my data?</summary><p>Your Altgirl is separate from everyone else’s. What she learns is kept on your phone where possible. We don’t sell it.</p></details>
     <details><summary>Is the card a bank card?</summary><p>It will be issued by licensed partners; YO:Labs is not a bank. Pricing, networks and countries come before launch.</p></details>
   </div>
@@ -758,7 +758,7 @@ const FORM_ENDPOINT = "";
     var c=f.querySelector('[name=contact]'),v=c.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){c.classList.add('err');c.focus();return}c.classList.remove('err');
     var cv=city==='other'?('o:'+other.value.trim().toLowerCase().replace(/[^a-zÀ-ɏ -]/g,'').slice(0,14)):city;
-    var page=('testflight|'+(cv||'-')+(ref?'|ref:'+ref:'')).slice(0,40);
+    var page=('beta|'+(cv||'-')+(ref?'|ref:'+ref:'')).slice(0,40);
     var data={contact:v,role:'user',page:page,ts:new Date().toISOString(),website:f.querySelector('[name=website]').value};
     var done=function(){f.style.display='none';document.getElementById('okmail').textContent=v;document.querySelector('.ok').classList.add('show')};
     var fail=function(){c.classList.add('err');c.focus()};
